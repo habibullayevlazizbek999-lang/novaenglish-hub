@@ -1,0 +1,23 @@
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stile{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 8px;text-align:center}
+.stile b{display:block;font-size:1.7rem;font-weight:800;color:var(--em);line-height:1.2}.stile span{font-size:.78rem;color:var(--muted);font-weight:600}
+.phead{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pav{width:64px;height:64px;border-radius:50%;background:var(--em);color:var(--on-em);display:grid;place-items:center;font-size:1.6rem;font-weight:800;flex:none}
+.pbox{margin-bottom:28px}.pbox h2{font-size:1.2rem;margin-bottom:12px}
+.week{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;height:130px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md)}
+.wd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;font-size:.72rem;color:var(--muted);font-weight:600}
+.wd i{display:block;width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:var(--em);min-height:4px;opacity:.9}.wd i.z{background:var(--line)}
+.seg{display:inline-flex;gap:4px;padding:4px;background:var(--bg2);border:1px solid var(--line);border-radius:14px}
+.seg button{font:inherit;font-weight:700;font-size:.92rem;padding:9px 16px;border-radius:10px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--em);box-shadow:0 1px 3px var(--shadow)}
+.prow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.prow input{flex:1;min-width:160px;max-width:300px}
+@media (max-width:520px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+.pbox{margin-bottom:25px}
+.stile span,.wd{font-size:.87rem;display:block}
+.wd{display:flex}.week{height:148px}.stile{padding:18px 8px}
+.stile b{font-size:1.65rem;margin-bottom:4px}
+.seg button{min-height:44px}
+.phead{gap:20px}.prow{flex:1;min-width:min(165px,100%)}
+#placement{background:var(--bg2);padding:16px 22px;border-radius:16px}
+#placement a{margin-top:12px}
+@media(max-width:520px){.stile:last-child{grid-column:span 2}.pgrid{gap:8px}.pav{width:54px;height:54px}.prow{gap:4px}}

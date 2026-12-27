@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duel o‘yini — NovaEnglish Hub</title>
+<meta name="description" content="Duel o‘yini: inglizcha so‘zlar bo‘yicha kompyuterga qarshi yoki ikki o‘yinchi bellashuvi.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Duel o‘yini — NovaEnglish Hub"><meta property="og:description" content="Duel o‘yini: inglizcha so‘zlar bo‘yicha kompyuterga qarshi yoki ikki o‘yinchi bellashuvi."><meta property="og:type" content="website"><meta property="og:locale" content="uz_UZ"><meta name="twitter:card" content="summary">
+<script src="config.js"></script>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101b20" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NovaEnglish"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/brand.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");var q=location.search;if(q.indexOf("app=0")>-1)sessionStorage.removeItem("nh_app");if(q.indexOf("app=1")>-1)sessionStorage.setItem("nh_app","1");if(sessionStorage.getItem("nh_app")==="1"||matchMedia("(display-mode: standalone)").matches||navigator.standalone)document.documentElement.classList.add("app")}catch(e){}</script>
+<link rel="preload" as="font" href="assets/Inter.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="duel.css">
+<link rel="stylesheet" href="academy.css">
+<link rel="stylesheet" href="nova.css"></head>
+<body class="duel">
+<a class="skip" href="#main">Asosiy mazmunga o‘tish</a>
+<header id="nav"><nav id="menu" aria-label="Asosiy menyu"></nav><div class="top">
+<a class="logo" href="index.html" aria-label="NovaEnglish Hub"><img src="assets/brand.svg" alt=""></a>
+<b id="page"></b><a class="sync" href="profile.html#offline" aria-label="Oflayn holati"></a>
+<div class="tools"><button id="power" type="button" aria-label="Kunlik streak, HP va XP"></button><button id="theme" type="button" class="round" aria-label="Tun rejimi"><svg class="i i-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9.3 9.3 0 0 1 11 3 9.1 9.1 0 1 0 21 13Z"/></svg><svg class="i i-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+   <button id="burger" type="button" class="round" aria-label="Menyu" aria-controls="menu" aria-expanded="false"><svg class="i i-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div></div></header><nav class="tabbar" aria-label="Tezkor menyu"></nav>
+<main id="main" tabindex="-1">
+<div class="phero tint2"><div class="wrap"><div><span class="badge">So‘z bellashuvi</span><h1>Duel o‘yini</h1><p class="lead">10 ta savol, har biriga 10 soniya. Qanchalik tez to‘g‘ri javob bersangiz, shuncha ko‘p ball olasiz.</p></div><img src="assets/activity-1.webp" width="144" height="144" alt=""></div></div>
+<section><div class="wrap">
+<div class="game">
+  
+  <div id="setup" class="gset">
+    <div class="tabs" role="tablist" aria-label="O‘yin rejimi" id="mode">
+      <button role="tab" aria-selected="true" aria-controls="setopts" data-m="bot">Kompyuter</button>
+      <button role="tab" aria-selected="false" tabindex="-1" aria-controls="setopts" data-m="p2">Ikki kishi</button>
+      <button role="tab" aria-selected="false" tabindex="-1" aria-controls="setopts" data-m="on">Onlayn</button>
+    </div>
+    <div id="setopts" role="tabpanel" class="gf">
+      <div id="o-bot" class="gf">
+        <label for="n1">Taxallusingiz<input id="n1" maxlength="12" placeholder="Masalan: Ali" autocomplete="off"></label>
+        <label for="diff">Qiyinlik<select id="diff"><option>Oson</option><option selected>O‘rta</option><option>Qiyin</option></select></label>
+      </div>
+      <div id="o-p2" class="gf" hidden>
+        <label for="n2a">1-o‘yinchi taxallusi<input id="n2a" maxlength="12" placeholder="Masalan: Ali" autocomplete="off"></label>
+        <label for="n2b">2-o‘yinchi taxallusi<input id="n2b" maxlength="12" placeholder="Masalan: Madina" autocomplete="off"></label>
+      </div>
+      <div id="o-on" class="gf" hidden><div class="cbar"><div><small>Sizning duel kodingiz</small><div class="cc"><b id="mycode" aria-label="Sizning kodingiz">······</b><button class="btn sm sec" id="ccopy" type="button"><svg class="i i-copy" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg> Nusxa olish</button></div></div><div class="cs"><span class="dot" id="cdot"></span><span id="cstat" role="status">Ulanmoqda…</span><button type="button" class="btn sec sm" id="retry" hidden>Qayta ulanish</button></div></div>
+        <label for="nn">Taxallusingiz<input id="nn" maxlength="12" placeholder="Masalan: Ali" autocomplete="off"></label>
+        <div class="gf onbox"><h3>Do‘st kodi bilan</h3><p class="note">Do‘stingiz o‘z kodini sizga yuborsin (masalan, Telegram orqali) va uning “Onlayn” bo‘limi ochiq tursin. Uning kodini shu yerga yozing.</p><div class="frm"><input id="fc" maxlength="6" placeholder="Do‘st kodi" aria-label="Do‘st kodi" autocomplete="off"><button class="btn" id="ojoin" type="button">Ulanish</button></div><p class="note" id="joinStatus" role="status" hidden></p></div>
+        <div class="gf onbox"><h3>Tasodifiy raqib</h3><p class="note">Shu paytda raqib qidirayotgan boshqa o‘yinchi bilan ulanasiz. Kutish 60 soniyagacha. Raqib notanish bo‘lishi mumkin, bolalar ota-ona nazoratida o‘ynasin.</p><button class="btn outline" id="ofind" type="button">Raqib qidirish</button></div>
+        <p id="ostat" class="gmsg" role="status" aria-live="polite" style="margin:0"></p>
+        <div><button class="btn ghost sm" id="ocancel" type="button" hidden>Bekor qilish</button></div>
+        <div class="gf onbox"><h3>Saqlangan do‘stlar</h3><ul class="list" id="frl"></ul></div>
+      </div>
+    </div>
+    <p class="note" id="best"></p>
+    <button class="btn" id="go" type="button"><svg class="i i-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.7Q6 2.6 8 3.8l12 7q2 1.2 0 2.4l-12 7Q6 21.4 6 19.3Z"/></svg> O‘yinni boshlash</button>
+    <p class="note" id="modehelp">Qiyinlik darajasi kompyuterning to‘g‘ri javob berish ehtimolini belgilaydi.</p>
+  </div>
+
+  <div id="play" hidden>
+    <div class="sbd" id="sbd"></div>
+    <div class="gmeta"><span id="qn"></span><span id="timeleft"></span><span id="turn" aria-live="polite"></span></div>
+    <div class="gbar"><span id="gb"></span></div>
+    <div class="gq"><small id="qlab"></small><div id="duelPic"><img id="illustration" width="108" height="108" alt=""></div><h2 id="qw"></h2></div>
+    <div id="area"></div>
+    <div class="gfb" id="gfb" aria-live="polite"></div>
+    <div class="gact"><button class="btn" id="nx" type="button" hidden>Keyingi savol</button><button class="btn ghost sm" id="stop" type="button">To‘xtatish</button></div>
+  </div>
+
+  <div id="result" class="gres" hidden></div>
+</div>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+ <span>© 2026 NovaEnglish Hub</span>
+ <nav aria-label="Qo‘shimcha havolalar"><a href="index.html#yonalish">Yo‘nalishlar</a><a href="index.html#ishlash">Mashqlar</a><a href="index.html#savol">Savollar</a><a href="index.html#royxat" id="formlink" hidden>Kutish ro‘yxati</a><a data-soc="telegram" hidden>Telegram</a><a data-soc="instagram" hidden>Instagram</a></nav>
+</div></footer>
+<button class="round" id="fab" type="button" aria-label="Tepaga qaytish" hidden><svg class="i i-up" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+<dialog class="modal" id="modal" aria-labelledby="m-t">
+ <div class="m-in"><h2 id="m-t"></h2><div id="m-b"></div><div class="m-act" id="m-a"></div></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>if(new URLSearchParams(location.search).has("kids"))document.querySelector('[data-m="on"]').remove()</script>
+<script src="js/app.js"></script><script src="js/hub.js"></script>
+<script src="js/words.js"></script>
+<script src="js/duel.js"></script>
+</body>
+</html>

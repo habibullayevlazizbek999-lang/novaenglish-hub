@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Videodars — NovaEnglish Hub</title>
+<meta name="description" content="Videodars · Ingliz tilini o‘zbekcha o‘rganing.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Videodars — NovaEnglish Hub"><meta property="og:description" content="Videodars · Ingliz tilini o‘zbekcha o‘rganing."><meta property="og:type" content="website"><meta property="og:locale" content="uz_UZ"><meta name="twitter:card" content="summary">
+<script src="config.js"></script>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101b20" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NovaEnglish"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/brand.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");var q=location.search;if(q.indexOf("app=0")>-1)sessionStorage.removeItem("nh_app");if(q.indexOf("app=1")>-1)sessionStorage.setItem("nh_app","1");if(sessionStorage.getItem("nh_app")==="1"||matchMedia("(display-mode: standalone)").matches||navigator.standalone)document.documentElement.classList.add("app")}catch(e){}</script>
+<link rel="preload" as="font" href="assets/Inter.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="academy.css">
+<link rel="stylesheet" href="nova.css"></head>
+<body class="lesson">
+<a class="skip" href="#main">Asosiy mazmunga o‘tish</a>
+<header id="nav"><nav id="menu" aria-label="Asosiy menyu"></nav><div class="top">
+<a class="logo" href="index.html" aria-label="NovaEnglish Hub"><img src="assets/brand.svg" alt=""></a>
+<b id="page"></b><a class="sync" href="profile.html#offline" aria-label="Oflayn holati"></a>
+<div class="tools"><button id="power" type="button" aria-label="Kunlik streak, HP va XP"></button><button id="theme" type="button" class="round" aria-label="Tun rejimi"><svg class="i i-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9.3 9.3 0 0 1 11 3 9.1 9.1 0 1 0 21 13Z"/></svg><svg class="i i-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+   <button id="burger" type="button" class="round" aria-label="Menyu" aria-controls="menu" aria-expanded="false"><svg class="i i-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div></div></header><nav class="tabbar" aria-label="Tezkor menyu"></nav>
+<main id="main" tabindex="-1"><div id="learn" class="wrap"><div id="lesson-path" class="crumbs"></div>
+<h1 id="lt">Videodars</h1><div id="classroom">
+ <div class="viewer"><div class="cinema"><video preload="metadata" id="film" playsinline controls controlslist="nodownload"></video><button type="button" class="watch-btn" id="watch" aria-label="Videoni boshlash"></button></div>
+ <div class="moviebar"><span id="timer">0:00</span><span class="meter"><i id="watched"></i></span>
+ <select aria-label="Video tezligi" id="speed"><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div></div>
+ <aside class="guide"><span id="amount" class="badge"></span><h2>Dars testi</h2><p id="gate" role="status"></p><button class="btn" id="openQuiz" disabled>Testni boshlash</button><button id="repeat" class="btn sec sm" hidden>Qayta ko‘rish</button><p id="record" class="help"></p></aside>
+</div>
+<section id="assessment" hidden></section>
+<section id="notes"><h2>Dars konspekti</h2><div id="rule"></div><div id="examples"></div><h2>Dars lug‘ati</h2><div class="vocab" id="words"></div></section>
+</div></main>
+<footer><div class="wrap">
+ <span>© 2026 NovaEnglish Hub</span>
+ <nav aria-label="Qo‘shimcha havolalar"><a href="index.html#yonalish">Yo‘nalishlar</a><a href="index.html#ishlash">Mashqlar</a><a href="index.html#savol">Savollar</a><a href="index.html#royxat" id="formlink" hidden>Kutish ro‘yxati</a><a data-soc="telegram" hidden>Telegram</a><a data-soc="instagram" hidden>Instagram</a></nav>
+</div></footer>
+<button class="round" id="fab" type="button" aria-label="Tepaga qaytish" hidden><svg class="i i-up" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+<dialog class="modal" id="modal" aria-labelledby="m-t">
+ <div class="m-in"><h2 id="m-t"></h2><div id="m-b"></div><div class="m-act" id="m-a"></div></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/app.js"></script><script src="js/hub.js"></script>
+<script defer src="js/catalog.js"></script>
+<script defer src="js/academy.js"></script><script defer src="js/cues.js"></script><script defer src="js/player.js"></script>
+<script defer src="js/pronounce.js"></script>
+<script defer src="js/lesson.js"></script>
+<script defer src="js/audio.js"></script>
+</body></html>

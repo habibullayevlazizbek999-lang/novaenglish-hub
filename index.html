@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NovaEnglish Hub — ingliz tilini o‘zbekcha o‘rganing</title>
+<meta name="description" content="NovaEnglish Hub: General English, IELTS va Multilevel tayyorlovi va bolalar uchun duel o‘yinlari bitta ilovada.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="NovaEnglish Hub — ingliz tilini o‘zbekcha o‘rganing"><meta property="og:description" content="NovaEnglish Hub: General English, IELTS va Multilevel tayyorlovi va bolalar uchun duel o‘yinlari bitta ilovada."><meta property="og:type" content="website"><meta property="og:locale" content="uz_UZ"><meta name="twitter:card" content="summary">
+<script src="config.js"></script>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101b20" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NovaEnglish"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/brand.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.add("js");var q=location.search;if(q.indexOf("app=0")>-1)sessionStorage.removeItem("nh_app");if(q.indexOf("app=1")>-1)sessionStorage.setItem("nh_app","1");if(sessionStorage.getItem("nh_app")==="1"||matchMedia("(display-mode: standalone)").matches||navigator.standalone)document.documentElement.classList.add("app")}catch(e){}</script>
+<link rel="preload" as="font" href="assets/Inter.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="assets/nova.webp">
+<link rel="stylesheet" href="academy.css">
+<link rel="stylesheet" href="nova.css"></head>
+<body class="index">
+<a class="skip" href="#main">Asosiy mazmunga o‘tish</a>
+<header id="nav"><nav id="menu" aria-label="Asosiy menyu"></nav><div class="top">
+<a class="logo" href="index.html" aria-label="NovaEnglish Hub"><img src="assets/brand.svg" alt=""></a>
+<b id="page"></b><a class="sync" href="profile.html#offline" aria-label="Oflayn holati"></a>
+<div class="tools"><button id="power" type="button" aria-label="Kunlik streak, HP va XP"></button><button id="theme" type="button" class="round" aria-label="Tun rejimi"><svg class="i i-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9.3 9.3 0 0 1 11 3 9.1 9.1 0 1 0 21 13Z"/></svg><svg class="i i-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+   <button id="burger" type="button" class="round" aria-label="Menyu" aria-controls="menu" aria-expanded="false"><svg class="i i-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div></div></header><nav class="tabbar" aria-label="Tezkor menyu"></nav>
+<main id="main" tabindex="-1" class="wrap">
+ <div class="welcome"><div><h1 id="hello">Assalomu alaykum!</h1><p id="intro"></p></div><button class="btn sec sm" id="test">Daraja testi</button></div>
+<div class="dash">
+<article class="focus"><div><span class="badge" id="eyelabel"></span><h2 id="subject"></h2>
+<div class="progress5"><span class="meter"><i id="fillLesson"></i></span><b id="pct"></b></div>
+<a id="start" href="lesson.html?n=1" class="btn"></a></div><img src="assets/nova.webp" alt="Nova"></article>
+<div class="panel weekbox" data-week></div>
+<div class="activities"><article class="panel quick"><div class="between"><h3>Aqlli kartalar</h3><a class="badge" id="queue" href="cards.html"></a></div><div id="review"></div></article>
+<article class="panel arena"><img src="assets/activity-1.webp" alt=""><h3>Duel Arena</h3><p>10 ta rasmli savol</p><a class="btn sec sm" href="duel.html">Duelni boshlash</a></article></div>
+<div class="right5"><article class="panel grades"><div class="between"><h3>Imtihon natijalari</h3></div><div data-summary></div></article>
+<a class="panel voice" href="speaking.html"><span id="micIcon"></span><div><h3>Talaffuz mashqi</h3><p>Gapiring va tinglab ko‘ring</p></div></a></div></div>
+<section id="yonalish" aria-labelledby="track-title">
+  <h2 id="track-title">O‘quv yo‘nalishlari</h2>
+  <div class="tracks">
+   <a class="track tint0" href="general.html">
+    <div><span class="tag">A1 – C2</span><h3>General English</h3><span class="course-open"><svg class="i i-book" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 3.8 6 3.4 2 4.2v15c3.8-.8 7-.4 10 1.8 3-2.2 6.2-2.6 10-1.8v-15C18 3.4 15 3.8 12 6v15"/></svg> Darslarni ko‘rish</span></div>
+    <img src="assets/track-0.webp" width="160" height="160" alt="">
+   </a>
+   <a class="track tint1" href="ielts.html">
+    <div><span class="tag">B1+</span><h3>IELTS</h3><span class="course-open"><svg class="i i-cap" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5m4-2v7"/></svg> Tayyorlanish</span></div>
+    <img src="assets/track-1.webp" width="160" height="160" alt="">
+   </a>
+   <a class="track tint7" href="cefr.html">
+    <div><span class="tag">B1 – C1</span><h3>CEFR Multilevel</h3><span class="course-open"><svg class="i i-cap" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5m4-2v7"/></svg> Tayyorlanish</span></div>
+    <img src="assets/activity-2.webp" width="160" height="160" alt="">
+   </a>
+   <a class="track tint2" href="kids.html">
+    <div><span class="tag">4–12 yosh</span><h3>Kids English</h3><span class="course-open"><svg class="i i-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.7Q6 2.6 8 3.8l12 7q2 1.2 0 2.4l-12 7Q6 21.4 6 19.3Z"/></svg> Boshlash</span></div>
+    <img src="assets/track-2.webp" width="160" height="160" alt="">
+   </a>
+  </div>
+ </section>
+ <section id="explore"><h2>Mustaqil o‘rganish</h2><div class="daily">
+  <a class="task" href="grammar.html"><img src="assets/track-0.webp" alt=""><div><h3>Grammatika</h3><p>12 ta zamon shakli, modal fe’llar va shart gaplar</p></div></a>
+  <a class="task" href="dictionary.html"><img src="assets/activity-0.webp" alt=""><div><h3>Lug‘at</h3><p>Tarjima, talaffuz va saqlangan so‘zlar</p></div></a>
+  <a class="task" href="library.html"><img src="assets/sky.webp" alt=""><div><h3>Kutubxona</h3><p>Multfilmlar va o‘qish uchun matnlar</p></div></a>
+ </div></section>
+ <section id="ishlash">
+  <h2>Kunlik mashqlar</h2>
+  <div class="daily">
+   <a class="task" href="cards.html"><span class="symbol"><svg class="i i-cards" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zm10 10-10 5-10-5m20 5-10 5-10-5"/></svg></span><div><h3>Aqlli kartalar</h3><p id="due">Bugun 10 ta yangi so‘z</p></div></a>
+   <a class="task" href="duel.html"><span class="symbol"><svg class="i i-bolt" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2 3 14h7l-1 8L21 10h-8z"/></svg></span><div><h3>So‘z dueli</h3><p>10 savol, har biriga 10 soniya</p></div></a>
+   <a class="task" href="profile.html"><span class="symbol"><svg class="i i-graph" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M5 16v-5m7 5V4m7 12V8"/></svg></span><div><h3>Natijalarim</h3><p id="stats">Darslar va kunlik faollik</p></div></a>
+  </div>
+ </section>
+ <section id="savol"><h2>Ko‘p so‘raladigan savollar</h2>
+ <div class="faq">
+  <details><summary>Ingliz tilini noldan boshlasam bo‘ladimi?</summary><p>Ha. <a href="lesson.html?n=1">Birinchi darsda</a> ingliz alifbosi va oddiy so‘zlar bilan tanishasiz. Har bir darajada 20 ta dars bor. Videodan keyin testni bajaring. 70% dan kam natija olsangiz, videoni qayta ko‘rib yana urinib ko‘ring.</p></details>
+  <details><summary>Daraja testi qanday ishlaydi?</summary><p>21 ta savol grammatika va lug‘at boyligingizni taxminiy baholaydi. Test yakunida javoblaringizni tekshirishingiz va sizga mos mashqni tanlashingiz mumkin. Natija rasmiy sertifikat o‘rnini bosmaydi.</p></details>
+  <details><summary>Kartalar qachon qayta ko‘rsatiladi?</summary><p>“Again” desangiz, so‘z shu mashqning o‘zida qaytadi. Yangi so‘z uchun “Good”ni tanlasangiz, u ertasi kuni qaytadi. “Easy”ni tanlaganingiz sari takrorlash oralig‘i uzayadi.</p></details>
+  <details><summary>Natijalarim qayerda saqlanadi?</summary><p>Natijalaringiz shu brauzerda saqlanadi. Ularni <a href="profile.html">profilingizda</a> ko‘rishingiz mumkin. Brauzerning sayt ma’lumotlarini o‘chirsangiz, natijalar ham o‘chadi.</p></details>
+  <details><summary>Telefonda internetsiz ham o‘rgansam bo‘ladimi?</summary><p>Saytni internetga ulangan holda ochib, brauzer menyusidan “Bosh ekranga qo‘shish”ni tanlang. Asosiy sahifalar keshga saqlanadi. Video va audio uchun internet kerak bo‘lishi mumkin. ZIP nusxasida barcha media fayllari bor. Onlayn duelga internet kerak. Qurilmada inglizcha ovoz bo‘lmasa, ilovadagi zaxira audio ijro etiladi.</p></details>
+ </div>
+ </section>
+ <section class="cta" id="royxat" hidden>
+  <div><h2>Yangi darslardan xabar oling</h2><p>Qiziqqan yo‘nalishingizni tanlab, kutish ro‘yxatiga yoziling.</p></div>
+  <form id="form" novalidate>
+      <label for="f-ism">Ismingiz <span class="req" aria-hidden="true">*</span><input id="f-ism" name="ism" autocomplete="name" placeholder="Madina" required aria-required="true" aria-describedby="e1"><span class="fe" id="e1" aria-live="polite"></span></label>
+      <label for="f-tel">Telefon raqam <span class="req" aria-hidden="true">*</span><input id="f-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" required aria-required="true" aria-describedby="e2"><span class="fe" id="e2" aria-live="polite"></span></label>
+      <label for="f-yo">Qaysi yo‘nalish qiziqtiradi?<select id="f-yo" name="yonalish"><option>General English</option><option>IELTS</option><option>CEFR Multilevel</option><option>Kids English</option></select></label>
+      <button class="btn" id="send" type="submit"><span class="spin" aria-hidden="true"></span><span id="send-l">Ro‘yxatga yozilish</span></button>
+      <button class="btn ghost" id="clear" type="button">Tozalash</button>
+      <p class="note"><span class="req">*</span> majburiy maydonlar. Raqamingiz faqat ilova haqida xabar berish uchun ishlatiladi.</p>
+    </form><div id="done" hidden role="status" tabindex="-1"><h3>Rahmat, siz ro‘yxatdasiz!</h3><p>Yangi darslar haqida sizga xabar beramiz.</p><button class="btn sec" id="again" type="button">Yana bir kishini yozish</button></div>
+ </section>
+</main>
+
+<footer><div class="wrap">
+ <span>© 2026 NovaEnglish Hub</span>
+ <nav aria-label="Qo‘shimcha havolalar"><a href="index.html#yonalish">Yo‘nalishlar</a><a href="index.html#ishlash">Mashqlar</a><a href="index.html#savol">Savollar</a><a href="index.html#royxat" id="formlink" hidden>Kutish ro‘yxati</a><a data-soc="telegram" hidden>Telegram</a><a data-soc="instagram" hidden>Instagram</a></nav>
+</div></footer>
+<button class="round" id="fab" type="button" aria-label="Tepaga qaytish" hidden><svg class="i i-up" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+<dialog class="modal" id="modal" aria-labelledby="m-t">
+ <div class="m-in"><h2 id="m-t"></h2><div id="m-b"></div><div class="m-act" id="m-a"></div></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/app.js"></script><script src="js/hub.js"></script>
+<script src="js/catalog.js"></script><script src="js/words.js"></script><script src="js/deck.js"></script><script src="js/dashboard.js"></script><script src="js/index.js"></script><script defer src="js/audio.js"></script><script defer src="js/extra.js"></script>
+</body>
+</html>
