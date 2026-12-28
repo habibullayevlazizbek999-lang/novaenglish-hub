@@ -46,7 +46,7 @@
     <div id="setopts" role="tabpanel" class="gf">
       <div id="o-bot" class="gf">
         <label for="n1">Taxallusingiz<input id="n1" maxlength="12" placeholder="Masalan: Ali" autocomplete="off"></label>
-        <label for="diff">Qiyinlik<select id="diff"><option>Oson</option><option selected>O‘rta</option><option>Qiyin</option></select></label>
+        <label for="diff">Bot darajasi<select id="diff" aria-describedby="modehelp"><option>Oson</option><option value="O‘rta" selected>O‘rtacha</option><option>Qiyin</option></select></label>
       </div>
       <div id="o-p2" class="gf" hidden>
         <label for="n2a">1-o‘yinchi taxallusi<input id="n2a" maxlength="12" placeholder="Masalan: Ali" autocomplete="off"></label>
@@ -63,12 +63,12 @@
     </div>
     <p class="note" id="best"></p>
     <button class="btn" id="go" type="button"><svg class="i i-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.7Q6 2.6 8 3.8l12 7q2 1.2 0 2.4l-12 7Q6 21.4 6 19.3Z"/></svg> O‘yinni boshlash</button>
-    <p class="note" id="modehelp">Qiyinlik darajasi kompyuterning to‘g‘ri javob berish ehtimolini belgilaydi.</p>
+    <p class="note" id="modehelp">Bot siz bilan bir vaqtda javob beradi. Daraja uning tezligi va aniqligiga ta’sir qiladi.</p>
   </div>
 
   <div id="play" hidden>
     <div class="sbd" id="sbd"></div>
-    <div class="gmeta"><span id="qn"></span><span id="timeleft"></span><span id="turn" aria-live="polite"></span></div>
+    <div class="gmeta"><span id="qn"></span><span id="timeleft"></span><span id="turn" aria-live="polite" aria-atomic="true"></span></div>
     <div class="gbar"><span id="gb"></span></div>
     <div class="gq"><small id="qlab"></small><div id="duelPic"><img id="illustration" width="108" height="108" alt=""></div><h2 id="qw"></h2></div>
     <div id="area"></div>

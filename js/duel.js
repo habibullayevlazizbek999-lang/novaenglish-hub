@@ -4,10 +4,89 @@ if(new URLSearchParams(location.search).has('kids')){
   const back=document.createElement('a');back.className='inline';back.href='kids.html';back.textContent='Kids English';document.querySelector('.phero h1').before(back)
 }
 var TR=NH.words;
-var W=Object.keys(TR),TL=new URLSearchParams(location.search).has("kids")?15:10,N=10,PB={"Oson":.55,"O‘rta":.75,"Qiyin":.9},mode="bot",S=null,tid=null;
+var W=Object.keys(TR),TL=new URLSearchParams(location.search).has("kids")?15:10,N=10,mode="bot",S=null,tid=null;
 var $=function(i){return document.getElementById(i)},esc=NH.esc;
 var STAR='<svg class="%C" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
 function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+// The bot commits to a word and a time without seeing the other player's input.
+// Each tier has a reading delay, a per-letter pace and separate spelling accuracy.
+const bots={
+  "Oson":{label:"Oson",choice:.49,spell:.39,penalty:.018,think:[2950,4780],key:[315,430],
+    help:"Bot sekinroq o‘ylaydi va tez-tez adashadi. Mashq qilish uchun qulay."},
+  "O‘rta":{label:"O‘rtacha",choice:.78,spell:.70,penalty:.014,think:[1650,2750],key:[205,305],
+    help:"Bot ko‘pincha to‘g‘ri javob beradi. Uni yengish uchun tezlik ham muhim."},
+  "Qiyin":{label:"Qiyin",choice:.98,spell:.94,penalty:.008,think:[780,1410],key:[135,189],
+    help:"Bot juda tez javob beradi va kamdan kam adashadi. Har bir soniya muhim."}
+};
+function difficulty(){return bots[$("diff").value]||bots["O‘rta"]}
+function describeBot(){if(mode==="bot")$("modehelp").textContent=difficulty().help}
+$("diff").addEventListener("change",describeBot);
+describeBot();
+
+// One random draw per stratum, in random order. This reduces flukes in short matches.
+function botRolls(count){
+  return sh(Array.from({length:count},(_,i)=>(i+Math.random())/count))
+}
+function between([low,high]){return Math.round(low+(high-low)*Math.random())}
+function wrongWord(q){
+  if(q.type==="s"){
+    const letters=q.w.split("");
+    const swaps=letters.flatMap((c,i)=>i>0&&letters[i-1]!==c?[i]:[]);
+    if(!swaps.length)return q.w;
+    const i=swaps[Math.floor(Math.random()*swaps.length)];
+    [letters[i-1],letters[i]]=[letters[i],letters[i-1]];
+    return letters.join("")
+  }
+  // Similar-looking distractors are easier to confuse.
+  const others=q.opts.filter(w=>w!==q.w);
+  const weight=w=>1+2*(w[0]===q.w[0])+(w.length===q.w.length)+(w.slice(-1)===q.w.slice(-1));
+  const a=weight(others[0]),b=weight(others[1]);
+  return Math.random()*(a+b)<a?others[0]:others[1]
+}
+function planBot(q,profile,roll){
+  const spelling=q.type==="s";
+  const extra=Math.min(5,Math.max(0,q.w.length-3));
+  const accuracy=(spelling?profile.spell:profile.choice)-profile.penalty*extra;
+  const answer=roll<accuracy?q.w:wrongWord(q);
+  const think=between(profile.think)+extra*35;
+  const keyTime=spelling?between(profile.key):0;
+  return {answer,think,keyTime,ms:think+keyTime*q.w.length,done:false}
+}
+function points(ok,ms){
+  if(!ok||ms>=TL*1000)return 0;
+  return 5+Math.ceil(5*(TL*1000-ms)/(TL*1000))
+}
+function answerRecord(q,word,ms){
+  const to=ms>=TL*1000;
+  const ok=!to&&word===q.w;
+  return {ok,to,word:to?"":word,ms:Math.min(ms,TL*1000),pts:points(ok,ms)}
+}
+function updateBot(ms){
+  const bot=S.bot,q=S.qs[S.i];
+  if(!bot.done&&ms>=bot.ms){
+    bot.done=true;
+    S.res[1]=answerRecord(q,bot.answer,bot.ms);
+  }
+  if(S.mine&&bot.done){reveal();return}
+  let status=bot.done?"Bot javob berdi":S.mine?"Botni kutyapmiz…":"Bot o‘ylayapti…";
+  if(!bot.done&&bot.keyTime&&ms>=bot.think){
+    const count=Math.floor((ms-bot.think)/bot.keyTime);
+    status="Bot so‘z tuzyapti · "+count+"/"+q.w.length
+  }
+  if($("turn").textContent!==status)$("turn").textContent=status;
+  $("turn").classList.toggle("answered",bot.done);
+}
+function botFeedback(q){
+  const report=S.res.map((r,i)=>{
+    const name=esc(S.pl[i].name);
+    const at=(r.ms/1000).toFixed(2).replace(".",",")+" s";
+    const detail=r.to?"Vaqt tugadi":esc(r.word)+" · "+at;
+    const mark=r.ok?"✓ +"+r.pts+" ball":r.to?"0 ball":"✗ 0 ball";
+    return '<div class="duel-line"><strong>'+name+'</strong><span>'+detail+'</span><b class="'+(r.ok?'hit':'miss')+'">'+mark+'</b></div>'
+  }).join("");
+  return '<div class="duel-review">'+report+'</div><p>To‘g‘ri javob — <b lang="en">'+esc(q.w)+'</b></p>'
+}
+
 function view(id){document.body.classList.toggle("playing",id!=="setup");window.scrollTo({top:0,behavior:"instant"});["setup","play","result"].forEach(function(x){$(x).hidden=x!==id})}
 function clean(v,d){v=v.trim().slice(0,12);return v||d}
 function mkQs(){
@@ -22,27 +101,55 @@ function mkQs(){
   return qs}
 function sb(){$("sbd").innerHTML=S.pl.map(function(p,k){return '<div class="pcard'+(S.turn===k&&!S.rev&&mode==="p2"?' on':'')+'"><span>'+esc(p.name)+'</span><b>'+p.score+'</b></div>'}).join("")}
 function start(){
-  var nm=mode==="bot"?[clean($("n1").value,"Siz"),"Kompyuter"]:[clean($("n2a").value,"O‘yinchi 1"),clean($("n2b").value,"O‘yinchi 2")];
+  var nm=mode==="bot"?[clean($("n1").value,"Siz"),"Bot · "+difficulty().label]:[clean($("n2a").value,"O‘yinchi 1"),clean($("n2b").value,"O‘yinchi 2")];
   S={qs:mkQs(),i:0,pl:nm.map(function(n){return{name:n,score:0,ok:0}}),turn:0,res:[],rev:false,diff:$("diff").value,buf:[]};
+  if(mode==="bot")S.rolls=botRolls(N);
   view("play");showQ()}
 function showQ(){
   window.scrollTo({top:0,behavior:"instant"});
-  S.turn=0;S.res=[];S.rev=false;S.buf=[];S.mine=null;var q=S.qs[S.i];
+  S.turn=0;S.res=[];$("play").classList.toggle("versus-bot",mode==="bot");S.rev=false;S.buf=[];S.mine=null;var q=S.qs[S.i];
   $("qn").textContent="Savol "+(S.i+1)+" / "+N;$("qlab").textContent=q.type==="s"?"So‘zni harflardan tuzing":"Inglizchasini tanlang";$("illustration").src="assets/words/"+encodeURIComponent(q.w.replace(/ /g,"-"))+".webp";$("qw").textContent=q.uz;
-  $("nx").hidden=true;$("gfb").innerHTML="";sb();turnTxt();renderArea();startTimer()}
-function turnTxt(){$("turn").textContent=mode==="on"?(ON.oa[S.i]?"Raqib javob berdi":"Raqib javob kutilmoqda"):mode==="p2"?"Navbat: "+S.pl[S.turn].name:"Sizning navbatingiz"}
+  $("nx").hidden=true;$("gfb").innerHTML="";sb();if(mode!=="bot")turnTxt();renderArea();startTimer()}
+function turnTxt(){$("turn").textContent=mode==="on"?(ON.oa[S.i]?"Raqib javob berdi":"Raqib javob kutilmoqda"):mode==="p2"?"Navbat: "+S.pl[S.turn].name:""}
 function renderArea(){
   var q=S.qs[S.i],a=$("area");S.buf=[];
   if(q.type==="c"){a.innerHTML='<div class="opts">'+q.opts.map(function(w){return '<button type="button" data-w="'+esc(w)+'">'+esc(w)+'</button>'}).join("")+'</div>'}
   else{var L=sh(q.w.split("").map(function(c,k){return{c:c,k:k}}));
     if(L.map(x=>x.c).join("")===q.w)L.push(L.shift());
     a.innerHTML='<div class="slots" id="slots" aria-label="Siz tuzgan so‘z">'+q.w.split("").map(function(){return '<span class="slot"></span>'}).join("")+'</div><div class="lts">'+L.map(function(x){return '<button class="lt" type="button" data-k="'+x.k+'" data-c="'+esc(x.c)+'">'+esc(x.c)+'</button>'}).join("")+'</div><div class="gact" style="margin-top:0"><button class="btn ghost sm" type="button" data-act="bk">Oxirgi harfni o‘chirish</button></div>'}}
-function startTimer(){S.t0=Date.now();clearInterval(tid);tid=setInterval(tick,100);tick()}
-function tick(){var left=TL-(Date.now()-S.t0)/1000;
-  $("timeleft").textContent=Math.max(0,Math.ceil(left))+" s";$("gb").style.transform="scaleX("+Math.max(0,left/TL)+")";if(left<=0)submit(false,true)}
-function submit(ok,to){
-  if(!S||S.rev||(mode==="on"&&S.mine))return;clearInterval(tid);
-  var left=Math.max(0,TL-(Date.now()-S.t0)/1000),pts=ok?5+Math.ceil(5*left/TL):0;
+function startTimer(){
+  clearInterval(tid);
+  if(mode==="bot"){
+    S.bot=planBot(S.qs[S.i],bots[S.diff]||bots["O‘rta"],S.rolls[S.i]);
+    $("turn").classList.remove("answered")
+  }
+  S.t0=Date.now();tid=setInterval(tick,60);tick()
+}
+function elapsed(){return Math.max(0,Date.now()-S.t0)}
+function tick(){
+  if(!S||S.rev||S.finished||S.stopped)return;
+  const ms=elapsed(),left=Math.max(0,TL-ms/1000);
+  $("timeleft").textContent=Math.ceil(left)+" s";
+  $("gb").style.transform="scaleX("+left/TL+")";
+  if(mode==="bot"){
+    updateBot(ms);
+    if(S.rev||S.mine)return
+  }
+  if(!left)submit(false,true)
+}
+function submit(ok,to,word){
+  if(!S||S.rev||S.finished||S.stopped||S.mine)return;
+  const ms=elapsed();
+  if(mode==="bot"){
+    S.mine=answerRecord(S.qs[S.i],word,ms);
+    S.res[0]=S.mine;
+    $("area").querySelectorAll("button").forEach(b=>b.disabled=true);
+    updateBot(ms);
+    if(!S.rev)$("gfb").textContent="Javobingiz qabul qilindi.";
+    return
+  }
+  clearInterval(tid);
+  const pts=ok?5+Math.ceil(5*Math.max(0,TL-ms/1000)/TL):0;
   S.res.push({ok:ok,pts:pts,to:!!to});
   if(mode==="on"){onMine({ok:ok,pts:pts,to:!!to});return}
   if(mode==="p2"&&S.turn===0){
@@ -50,26 +157,37 @@ function submit(ok,to){
     $("area").innerHTML='<p class="gmsg">Javob qabul qilindi. Qurilmani <b>'+esc(n)+'</b> ga bering.</p><div class="gact"><button class="btn" type="button" data-act="go2">'+esc(n)+': tayyorman</button></div>';return}
   reveal()}
 function reveal(){
+  if(!S||S.rev||S.finished||S.stopped)return;
+  clearInterval(tid);$("turn").classList.remove("answered");
   $("timeleft").textContent="";S.rev=true;var q=S.qs[S.i];clearTimeout(S.wd);if(mode==="on")S.res=[S.mine,ON.oa[S.i]];
-  if(mode==="bot"){var ok=Math.random()<PB[S.diff],bl=2+Math.random()*6;S.res.push({ok:ok,pts:ok?5+Math.ceil(5*(TL-bl)/TL):0,to:false})}
   S.res.forEach(function(r,k){S.pl[k].score+=r.pts;if(r.ok)S.pl[k].ok++});
   sb();
   if(q.type==="c"){[].forEach.call($("area").querySelectorAll("button"),function(b){b.disabled=true;if(b.getAttribute("data-w")===q.w)b.className="ok";else if((mode==="bot"||mode==="on")&&b.classList.contains("pick"))b.className="no"})}
   else{var sl=$("slots").children;q.w.split("").forEach(function(c,i){sl[i].textContent=c;sl[i].classList.add("f")});[].forEach.call($("area").querySelectorAll("button"),function(b){b.disabled=true})}
-  $("gfb").innerHTML=S.res.map(function(r,k){return '<p><b>'+esc(S.pl[k].name)+'</b>: '+(r.ok?'to‘g‘ri, +'+r.pts+' ball':r.to?'vaqt tugadi':'noto‘g‘ri')+'</p>'}).join("")+'<p>To‘g‘ri javob: <b>'+esc(q.w)+'</b></p>';
+  $("gfb").innerHTML=mode==="bot"?botFeedback(q):S.res.map(function(r,k){return '<p><b>'+esc(S.pl[k].name)+'</b>: '+(r.ok?'to‘g‘ri, +'+r.pts+' ball':r.to?'vaqt tugadi':'noto‘g‘ri')+'</p>'}).join("")+'<p>To‘g‘ri javob: <b>'+esc(q.w)+'</b></p>';
   $("turn").textContent="";
   if(mode==="on"){$("gfb").innerHTML+='<p class="note">'+(S.i+1>=N?"Natija tez orada…":"Keyingi savol tez orada…")+'</p>';S.adv=setTimeout(function(){if(S.i+1>=N)finish();else{S.i++;showQ()}},CFG.adv)}
-  else{$("nx").textContent=S.i+1>=N?"Natijani ko‘rish":"Keyingi savol";$("nx").hidden=false;$("nx").focus()}}
+  else{
+    const next=$("nx");
+    next.textContent=S.i+1>=N?"Natijani ko‘rish":"Keyingi savol";
+    next.hidden=false;
+    if(mode==="bot"){
+      next.focus({preventScroll:true});
+      next.scrollIntoView({block:"nearest",behavior:"instant"})
+    }else next.focus()
+  }
+}
 $("area").addEventListener("click",function(e){
-  if(!S||S.rev||mode==="on"&&S.mine)return;var q=S.qs[S.i],b=e.target.closest("button");if(!b||b.disabled)return;
+  if(!S||S.rev||S.mine||S.finished||S.stopped)return;var q=S.qs[S.i],b=e.target.closest("button");if(!b||b.disabled)return;
+  if(mode==="bot"&&elapsed()>=TL*1000){submit(false,true);return}
   if(b.getAttribute("data-act")==="go2"){renderArea();startTimer();return}
-  if(q.type==="c"&&b.hasAttribute("data-w")){b.classList.add("pick");submit(b.getAttribute("data-w")===q.w);return}
+  if(q.type==="c"&&b.hasAttribute("data-w")){b.classList.add("pick");submit(b.dataset.w===q.w,false,b.dataset.w);return}
   if(q.type==="s"){
     if(b.getAttribute("data-act")==="bk"){var k=S.buf.pop();if(k===undefined)return;var lb=$("area").querySelector('.lt[data-k="'+k+'"]');lb.disabled=false;$("slots").children[S.buf.length].textContent="";$("slots").children[S.buf.length].classList.remove("f");return}
     if(b.classList.contains("lt")){
       var i=S.buf.length;S.buf.push(b.getAttribute("data-k"));b.disabled=true;var sl=$("slots").children[i];sl.textContent=b.getAttribute("data-c");sl.classList.add("f");
-      if(S.buf.length===q.w.length)submit(S.buf.map(function(k){return q.w[+k]}).join("")===q.w)}}});
-$("nx").addEventListener("click",function(){if(S.i+1>=N)finish();else{S.i++;showQ()}});
+      if(S.buf.length===q.w.length){const word=S.buf.map(k=>q.w[+k]).join("");submit(word===q.w,false,word)}}}});
+$("nx").addEventListener("click",function(){if(!S||!S.rev||S.finished||S.stopped||mode==="on")return;if(S.i+1>=N)finish();else{S.i++;showQ()}});
 function finish(){
   if(S.finished)return;S.finished=true;clearInterval(tid);if(mode==="on")ON.ended=true;var a=S.pl[0],b=S.pl[1],h;
   if(a.score===b.score)h="Durang!";else h=(a.score>b.score?a:b).name+(mode==="bot"&&a.score>b.score?", tabriklaymiz, siz g‘olibsiz!":" g‘olib!");
@@ -82,11 +200,11 @@ function finish(){
  view("result");
   if(mode==="on"){$("again").textContent="Revanj (shu raqib bilan)";$("again").onclick=rematch;$("chg").textContent="Onlayn menyu";$("chg").onclick=function(){leaveGame();setup()}}
   else{$("again").onclick=start;$("chg").onclick=function(){setup()}}}
-function setup(){clearInterval(tid);if(S){clearTimeout(S.adv);clearTimeout(S.wd)}view("setup");bestTxt()}
+function setup(){clearInterval(tid);if(S){S.stopped=true;clearTimeout(S.adv);clearTimeout(S.wd)}view("setup");bestTxt()}
 function bestTxt(){var t="";if(mode==="bot"){try{var p=+localStorage.getItem("nh_best")||0;if(p)t="Sizning rekordingiz: "+p+" ball"}catch(e){}}$("best").textContent=t}
 $("mode").addEventListener("tabchange",function(e){mode=e.target.getAttribute("data-m");
   if(mode==="on")connectOnline();else if(ON.busy){clr2();ostat("")}
-  $("modehelp").textContent=mode==="on"?"Erkin chat yo‘q. Faqat taxallus va duel kodi ulashiladi. Onlayn rejim internet aloqasiga bog‘liq.":mode==="p2"?"Har bir savolga navbat bilan javob bering. Ikkinchi o‘yinchi tayyor bo‘lgach, uning vaqti boshlanadi.":"Qiyinlik darajasi kompyuterning to‘g‘ri javob berish ehtimolini belgilaydi.";
+  $("modehelp").textContent=mode==="on"?"Erkin chat yo‘q. Faqat taxallus va duel kodi ulashiladi. Onlayn rejim internet aloqasiga bog‘liq.":mode==="p2"?"Har bir savolga navbat bilan javob bering. Ikkinchi o‘yinchi tayyor bo‘lgach, uning vaqti boshlanadi.":difficulty().help;
   $("o-bot").hidden=mode!=="bot";$("o-p2").hidden=mode!=="p2";$("o-on").hidden=mode!=="on";$("go").hidden=mode==="on";bestTxt()});
 $("go").addEventListener("click",start);
 $("stop").addEventListener("click",function(){

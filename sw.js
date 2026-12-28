@@ -1,6 +1,6 @@
 // NovaEnglish Hub • mahalliy kesh
 const prefix='nh-'+self.registration.scope+'-';
-const version=prefix+'v9-7e12c4be30be';
+const version=prefix+'v9.1-4eb5342292e4';
 const core=[
  "404.html",
  "academy.css",

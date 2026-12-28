@@ -29,6 +29,12 @@ Hostingda `index.html` va barcha ichki papkalar tuzilishini saqlang. MP4 (H.264 
 | CEFR Multilevel | O‘zbekiston milliy imtihoniga tayyorlov. Listening 6 qism va 35 savol. Reading 5 qism va 35 savol. Writing 2 qismda 3 matn. Speaking 1.1, 1.2, 2 va 3. |
 | Profil | Kunlik faollik, darajalar kesimida natijalar, tugallangan materiallar va xatcho‘plar |
 
+## Bot bilan duel
+
+Bot va o‘yinchi bir xil savolni bir vaqtda oladi. Oson, O‘rtacha va Qiyin darajalari botning tezligi va aniqligini o‘zgartiradi. Uzun so‘zga va harflarni terishga ko‘proq vaqt ketadi. Bot har savol boshida o‘yinchining javobidan mustaqil ravishda so‘zni va sarflaydigan vaqtini belgilaydi.
+
+O‘yinda 10 ta savol bor. Har biriga 10 soniya, Kids rejimida 15 soniya beriladi. To‘g‘ri javobga tezlikka qarab 6–10 ball, xato yoki kechikkan javobga 0 ball beriladi. Har ikki tomon javob bergach, so‘z, vaqt va ball ko‘rinadi.
+
 ## Telefonga o‘rnatish
 
 [Ilovani o‘rnatish](install.html) sahifasini HTTPS orqali oching. Android’da Chrome o‘rnatish oynasini taklif qilsa, tugmani bosing. Boshqa holatda sahifadagi ko‘rsatmalarga amal qiling. iPhone va iPad uchun Safari’da “Ulashish” → “Bosh ekranga qo‘shish”ni tanlang. O‘rnatishni foydalanuvchi tasdiqlaydi. Bosh ekrandan ochilganda sayt mustaqil ilova rejimida ishlaydi.
