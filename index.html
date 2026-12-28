@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="academy.css">
 <link rel="stylesheet" href="nova.css">
 <link rel="stylesheet" href="install.css">
+<link rel="stylesheet" href="path.css">
 </head>
 <body class="index">
 <a class="skip" href="#main">Asosiy mazmunga o‘tish</a>
@@ -34,6 +35,7 @@
   </div></div></header><nav class="tabbar" aria-label="Tezkor menyu"></nav>
 <main id="main" tabindex="-1" class="wrap">
  <div class="welcome"><div><h1 id="hello">Assalomu alaykum!</h1><p id="intro"></p></div><button class="btn sec sm" id="test">Daraja testi</button></div>
+<div id="homePlan" class="pathStrip" hidden></div>
 <div class="dash">
 <article class="focus"><div><span class="badge" id="eyelabel"></span><h2 id="subject"></h2>
 <div class="progress5"><span class="meter"><i id="fillLesson"></i></span><b id="pct"></b></div>
@@ -67,7 +69,7 @@
  <section id="explore"><h2>Mustaqil o‘rganish</h2><div class="daily">
   <a class="task" href="grammar.html"><img src="assets/track-0.webp" alt=""><div><h3>Grammatika</h3><p>12 ta zamon shakli, modal fe’llar va shart gaplar</p></div></a>
   <a class="task" href="dictionary.html"><img src="assets/activity-0.webp" alt=""><div><h3>Lug‘at</h3><p>Tarjima, talaffuz va saqlangan so‘zlar</p></div></a>
-  <a class="task" href="kutubxona.html"><img src="assets/sky.webp" alt=""><div><h3>Kutubxona</h3><p>Maqolalar, audio matnlar va multfilmlar</p></div></a>
+  <a class="task" href="kutubxona.html"><img src="assets/sky.webp" alt=""><div><h3>Kutubxona</h3><p>Kitoblar, maqolalar, audio matnlar va multfilmlar</p></div></a>
  </div></section>
  <section id="ishlash">
   <h2>Kunlik mashqlar</h2>
@@ -80,7 +82,7 @@
  <section id="savol"><h2>Ko‘p so‘raladigan savollar</h2>
  <div class="faq">
   <details><summary>Ingliz tilini noldan boshlasam bo‘ladimi?</summary><p>Ha. <a href="lesson.html?n=1">Birinchi darsda</a> ingliz alifbosi va oddiy so‘zlar bilan tanishasiz. Har bir darajada 20 ta dars bor. Videodan keyin testni bajaring. 70% dan kam natija olsangiz, videoni qayta ko‘rib yana urinib ko‘ring.</p></details>
-  <details><summary>Daraja testi qanday ishlaydi?</summary><p>21 ta savol grammatika va lug‘at boyligingizni taxminiy baholaydi. Test yakunida javoblaringizni tekshirishingiz va sizga mos mashqni tanlashingiz mumkin. Natija rasmiy sertifikat o‘rnini bosmaydi.</p></details>
+  <details><summary>Daraja testi qanday ishlaydi?</summary><p>21 ta savol grammatika va lug‘at boyligingizni taxminiy baholaydi. Testdan so‘ng o‘qish muddatini tanlaysiz va darajangizga mos darslarga o‘tasiz. Muddat tugagach, qayta test ochiladi. Kids uchun test talab qilinmaydi. Natija rasmiy sertifikat o‘rnini bosmaydi.</p></details>
   <details><summary>Kartalar qachon qayta ko‘rsatiladi?</summary><p>“Again” desangiz, so‘z shu mashqning o‘zida qaytadi. Yangi so‘z uchun “Good”ni tanlasangiz, u ertasi kuni qaytadi. “Easy”ni tanlaganingiz sari takrorlash oralig‘i uzayadi.</p></details>
   <details><summary>Natijalarim qayerda saqlanadi?</summary><p>Natijalaringiz shu brauzerda saqlanadi. Ularni <a href="profile.html">profilingizda</a> ko‘rishingiz mumkin. Brauzerning sayt ma’lumotlarini o‘chirsangiz, natijalar ham o‘chadi.</p></details>
   <details><summary>Telefonda internetsiz ham o‘rgansam bo‘ladimi?</summary><p>Avval <a class="inline" href="install.html">ilovani o‘rnating</a>. Internetga ulangan holda “Oflayn tayyor” belgisi chiqishini kuting. Asosiy sahifalar keshga saqlanadi. Video va audio uchun internet kerak bo‘lishi mumkin. ZIP nusxasida barcha media fayllari bor. Onlayn duelga internet kerak. Qurilmada inglizcha ovoz bo‘lmasa, ilovadagi zaxira audio ijro etiladi.</p></details>
@@ -108,7 +110,7 @@
  <div class="m-in"><h2 id="m-t"></h2><div id="m-b"></div><div class="m-act" id="m-a"></div></div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/app.js"></script><script src="js/hub.js"></script>
+<script src="js/app.js"></script><script src="js/hub.js"></script><script src="js/path.js"></script>
 <script src="js/catalog.js"></script><script src="js/words.js"></script><script src="js/deck.js"></script><script src="js/dashboard.js"></script><script src="js/index.js"></script><script defer src="js/audio.js"></script><script defer src="js/extra.js"></script>
 </body>
 </html>

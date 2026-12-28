@@ -14,7 +14,7 @@
  const favKey=(w,uz)=>norm(w)+'|'+norm(uz);
  const clock=n=>Math.floor(n/60)+':'+String(Math.floor(n)%60).padStart(2,'0');
  const saved=()=>new Set(get('nh_faves',[]));
- const level=()=>params.get('level')||get('nh_level',get('nh_placement',{}).level)||'A1';
+ const level=()=>params.get('level')||(!NH.path?.kids()&&NH.path?.course())||get('nh_level',get('nh_placement',{}).level)||'A1';
  function filters(items,selected,choose,el=$('levels')){
    el.innerHTML=items.map(s=>`<button type="button" aria-pressed="${s===selected}">${esc(s)}</button>`).join('');
    Array.from(el.children).forEach((b,i)=>b.onclick=()=>{

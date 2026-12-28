@@ -29,7 +29,7 @@
  $('more').onclick=()=>{const {nw}=read();nw.extra+=10;NH.set('nh_new',nw);next(true)};
  $('say').onclick=()=>{if(cur)NH.say(cur,$('say'))};
  document.addEventListener('keydown',e=>{
-  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||$('study').hidden||e.target.closest('input,textarea,select')||$('modal').open)return;
+  if($('learnSetup')?.open||e.repeat||e.altKey||e.ctrlKey||e.metaKey||$('study').hidden||e.target.closest('input,textarea,select')||$('modal').open)return;
   if(e.key===' '&&!flipped&&!e.target.closest('button,a,summary')){e.preventDefault();flip()}
   else if(/^[123]$/.test(e.key))mark(+e.key)
  });

@@ -1,6 +1,6 @@
 // NovaEnglish Hub • mahalliy kesh
 const prefix='nh-'+self.registration.scope+'-';
-const version=prefix+'v9.1-4eb5342292e4';
+const version=prefix+'v10-f3c921b07fdd';
 const core=[
  "404.html",
  "academy.css",
@@ -13,6 +13,7 @@ const core=[
  "assets/activity-1.webp",
  "assets/activity-2.webp",
  "assets/brand.svg",
+ "assets/classics.webp",
  "assets/nova.webp",
  "assets/reading.webp",
  "assets/sky.webp",
@@ -119,6 +120,22 @@ const core=[
  "assets/words/white.webp",
  "assets/words/window.webp",
  "assets/words/yellow.webp",
+ "books/11.js",
+ "books/14407.js",
+ "books/14837.js",
+ "books/14838.js",
+ "books/15809.js",
+ "books/18155.js",
+ "books/18735.js",
+ "books/1952.js",
+ "books/23322.js",
+ "books/23348.js",
+ "books/28.js",
+ "books/35.js",
+ "books/43.js",
+ "books/46.js",
+ "books/55.js",
+ "books/902.js",
  "cards.css",
  "cards.html",
  "cefr.html",
@@ -182,6 +199,7 @@ const core=[
  "js/articles.js",
  "js/asr.js",
  "js/audio.js",
+ "js/books.js",
  "js/cards.js",
  "js/catalog.js",
  "js/coach.js",
@@ -200,6 +218,7 @@ const core=[
  "js/kids.js",
  "js/lesson.js",
  "js/models.js",
+ "js/path.js",
  "js/pictures.js",
  "js/player.js",
  "js/profile.js",
@@ -217,6 +236,7 @@ const core=[
  "library.html",
  "manifest.webmanifest",
  "nova.css",
+ "path.css",
  "profile.css",
  "profile.html",
  "reading.css",
@@ -227,7 +247,7 @@ const media='nova-movies-v6-'+self.registration.scope;
 const siteURL=path=>new URL(path,self.registration.scope);
 // These assets are byte-identical in v7, v8 and v8.1. Read them in place.
 // Bump the assets key and remove a path from reuse when changing that asset.
-const reuse=path=>path.startsWith('exam/') || (path.startsWith('assets/')&&!['assets/reading.webp','assets/brand.svg'].includes(path)) ||
+const reuse=path=>path.startsWith('exam/') || (path.startsWith('assets/')&&!['assets/classics.webp','assets/reading.webp','assets/brand.svg'].includes(path)) ||
  ['js/asr.js','js/audio.js','js/models.js','js/word-samples.js'].includes(path);
 const legacy=['v8-8240bf349b75','v7-749d4c41ab8d'].map(v=>prefix+v);
 const shared=prefix+'assets-1';

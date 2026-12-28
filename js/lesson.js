@@ -6,7 +6,8 @@
  const {id,level,title,words,examples}=d, kid=level==='Kids',back=kid?'kids.html':'general.html?level='+level;
  const next=id!==120&&id!==128?id+1:null;
  const key=kid?'nh_kid':'nh_current';
- set(key,id);if(!kid)set('nh_level',level)
+ const own=kid||!NH.path?.person()&&!NH.path?.result()||level===NH.path?.course();
+ if(own)set(key,id);if(!kid&&own)set('nh_level',level)
  document.title=`${title} · ${level} — NovaEnglish Hub`;
  $('lesson-path').innerHTML=`<a href="${back}" class="inline">← ${kid?'Kids English':'General English'}</a><span>${level} · ${Course.num(d)}-dars</span>`;
  $('lt').textContent=title;
@@ -50,7 +51,7 @@
    const records=get('nh_lessons',{}),prev=records[id]||{};
    records[id]={best:Math.max(prev.best||0,result.percent),last:result.percent,done:!!prev.done||passed,attempts:(prev.attempts||0)+1};
    set('nh_lessons',records);const reward=activity(size,result.score,{hp:passed?2:-1,xp:result.score*2+(passed?10:0)});
-   if(passed&&next){
+   if(passed&&next&&own&&(kid||!NH.path?.person()&&!NH.path?.result()||NH.catalog[next-1].level===level)){
      set(key,next);
      if(!kid)set('nh_level',NH.catalog[next-1].level)
    }

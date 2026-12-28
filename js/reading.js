@@ -2,19 +2,19 @@
 (()=>{
  'use strict';
  const {$,esc,get,set,params,levels,icon,vocab,quiz,summary,activity,multiple,norm}=Course;
- const articles=NH.articles,old=NH.stories,items=[...articles,...old];
+ const articles=NH.articles,old=NH.stories,items=[...articles,...old,...NH.books];
  const item=items.find(d=>d.id===params.get('id'));
- const shelf=$('shelf'),types={articles:'Maqolalar',short:'Qisqa matnlar',films:'Multfilmlar'};
+ const shelf=$('shelf'),types={articles:'Maqolalar',books:'Kitoblar',short:'Qisqa matnlar',films:'Multfilmlar'};
  const base=['Barchasi','Kids',...levels],all=[...base,'CEFR','IELTS'];
  const isExam=t=>t==='CEFR'||t==='IELTS';
- const category=d=>d.parts?'articles':d.lines?'films':'short';
+ const category=d=>d.classic?'books':d.parts?'articles':d.lines?'films':'short';
  const group=d=>d.track==='CEFR'?'CEFR':['Academic','General Training'].includes(d.track)?'IELTS':d.level;
  const tag=d=>group(d)==='IELTS'?'IELTS '+d.track:group(d)==='CEFR'?'CEFR Multilevel':d.level==='Kids'?'Kids':d.topic;
  const grade=d=>d.level==='Kids'?'Kids':d.level;
  const requested=params.get('level');
- let selected=all.includes(requested)?requested:item?group(item):'Barchasi';
+ let selected=all.includes(requested)?requested:item?group(item):NH.path?.kids()?'Kids':'Barchasi';
  let mode=item?category(item):Object.hasOwn(types,params.get('view'))?params.get('view'):'articles';
- if(isExam(selected))mode='articles';
+ if(isExam(selected)&&mode==='books')selected='Barchasi';else if(isExam(selected))mode='articles';
  let savedOnly=params.get('saved')==='1',term=(params.get('q')||'').slice(0,90);
  const libraryKey='nh_reading',savedKey='nh_bookmarks';
  const marks=()=>new Set(get(savedKey,[]).filter(id=>items.some(d=>d.id===id)));
@@ -45,6 +45,7 @@
  const label=d=>d.level==='Kids'?'Kids':grade(d)+' · '+tag(d);
  const stats=d=>d.lines?'Multfilm · 3 savol':(d.n||d.text.trim().split(/\s+/).length)+' so‘z · '+d.quiz.length+' savol';
  function card(d,records,progress){
+   if(d.classic)return classicCard(d);
    const done=records[d.id]?.done,p=progress[d.id],part=d.parts&&p?.part>0&&!done?p.part:0;
    const desc=d.parts?d.sub:d.lines?'Inglizcha ovoz, o‘zbekcha va inglizcha subtitrlar.':d.text.split(/\s+/).slice(0,17).join(' ')+'…';
    const head=d.parts?label(d):grade(d)+' · '+(d.lines?'Multfilm':'Audio matn');
@@ -64,22 +65,29 @@
    updateBadge();
    const sel=$('levels');
    sel.innerHTML=(mode==='articles'?all:base).map(t=>`<button type="button" data-level="${t}" aria-pressed="${selected===t}">${t}</button>`).join('');
-   $('libTypes').innerHTML=Object.entries(types).map(([v,n])=>`<button data-kind="${v}" aria-pressed="${v===mode}">${icon(v==='articles'?'book':v==='films'?'play':'sound')}${n}</button>`).join('');
+   $('libTypes').innerHTML=Object.entries(types).map(([v,n])=>`<button data-kind="${v}" aria-pressed="${v===mode}">${v==='books'?NH.ico('dictionary'):icon(v==='articles'?'book':v==='films'?'play':'sound')}${n}</button>`).join('');
    const ids=marks(),q=norm(term),records=get('nh_media',{}),progress=get(libraryKey,{});
    const matches=d=>category(d)===mode && (selected==='Barchasi'||d.level===selected||group(d)===selected)
     && (!savedOnly||ids.has(d.id))
-    && (!q||norm([d.title,d.sub,d.topic,tag(d),d.level,d.text,...d.words.flat(),...(d.parts||[]).flat(),...(d.lines||[]).flat()].join(' ')).includes(q));
+    && (!q||norm([d.title,d.author,d.sub,d.topic,tag(d),d.level,d.text,...(d.words||[]).flat(),...(d.parts||[]).flat(),...(d.lines||[]).flat()].join(' ')).includes(q));
    const result=items.filter(matches);
+   if(mode==='books'&&selected==='Barchasi'){
+     const level=NH.path?.person()?NH.path.course():null;
+     const order=[10,0,9,12,3,11,7,13,1,14,4,15,5,2,8,6];
+     const rank=d=>order.indexOf(d.cover)-(d.level===level?100:0);
+     result.sort((a,b)=>rank(a)-rank(b))
+   }
    if(mode==='articles'&&selected==='Barchasi'&&!q&&!savedOnly){
      const first=['a-aral','a-bee','a-silk','a-samarkand','a-shade','a-rail'];
      result.sort((a,b)=>(first.includes(a.id)?first.indexOf(a.id):999)-(first.includes(b.id)?first.indexOf(b.id):999))
    }
    const name=selected==='CEFR'?'CEFR Multilevel':selected==='IELTS'?'IELTS Reading':selected==='Kids'?'Bolalar uchun':selected==='Barchasi'?types[mode]:selected+' daraja';
-   const count=result.filter(d=>records[d.id]?.done).length;
+   const count=result.filter(d=>d.classic?bookProgress(d).done:records[d.id]?.done).length;
    $('matchCount').textContent=name+' · '+result.length+' ta';
    $('completion').textContent=count?count+' ta yakunlandi':'';
    shelf.innerHTML=result.length?`<div class="libGrid">${result.map(d=>card(d,records,progress)).join('')}</div>`:
     `<div class="libEmpty panel"><h2>${savedOnly?'Bu tanlovda saqlangan material yo‘q':'Hech narsa topilmadi'}</h2><button class="btn sec sm" data-clear>Hammasini ko‘rish</button></div>`;
+   if(mode==='books'&&result.length)shelf.insertAdjacentHTML('afterbegin','<p class="classicInfo">Asarlar asl ingliz tilida. Darajalar o‘qish uchun tavsiya sifatida berilgan.</p>');
    if(isExam(selected))shelf.insertAdjacentHTML('beforeend',`<a class="inline libPractice" href="${selected==='CEFR'?'cefr':'ielts'}.html">${selected==='CEFR'?name:'IELTS'} sinoviga o‘tish ${NH.ico('arrow')}</a>`)
  }
  function browse(){
@@ -99,6 +107,104 @@
    });
    render();addEventListener('pageshow',e=>{if(e.persisted)render()});
  }
+ const progressKey='nh_book_progress';
+ const bookProgress=d=>get(progressKey,{})[d.id]||{};
+ const jacket=d=>`<div class="classicCover" aria-hidden="true"><div style="--col:${d.cover%4};--row:${Math.floor(d.cover/4)}"></div></div>`;
+ function classicCard(d){
+   const p=bookProgress(d),at=Math.max(0,Math.min(p.page||0,d.pages-1));
+   const action=p.done?'✓ O‘qilgan · Ochish':at?'Davom etish · '+(at+1)+'-sahifa':'Kitobni o‘qish';
+   return `<article class="libCard classic"><a href="${esc(page())}&amp;id=${d.id}">${jacket(d)}
+    <div class="libCopy"><div class="libLabel">${d.level} · ${d.pages} sahifa</div>
+     <h2 lang="en">${esc(d.title)}</h2><strong lang="en">${esc(d.author)}</strong><p>${esc(d.sub)}</p>
+     ${at&&!p.done?`<div class="meter"><i style="width:${Math.round(100*at/d.pages)}%"></i></div>`:''}
+     <span class="libAction${p.done?' passed':''}">${action}</span></div></a>${mark(d)}</article>`
+ }
+ function openBook(d){
+   document.title=d.title+' · NovaEnglish Hub';
+   const src='books/'+d.classic+'.js';
+   shelf.innerHTML=`<div class="libDetail">${back()}<p class="help" role="status">Kitob ochilmoqda…</p></div>`;
+   NH.openText=(id,data)=>{
+     if(id===d.classic&&data.pages.length===d.pages)reader(d,data)
+   };
+   const script=document.createElement('script');
+   script.onerror=()=>{
+     shelf.innerHTML=`<div class="libDetail">${back()}<div class="panel"><h2>Kitob yuklanmadi</h2><p>Internetga ulanib, yana bir bor urinib ko‘ring.</p><button class="btn sec" id="retryBook">Qayta urinish</button></div></div>`;
+     $('retryBook').onclick=()=>openBook(d)
+   };
+   script.src=src;document.body.append(script)
+ }
+ function reader(d,{pages,chapters}){
+   const saved=bookProgress(d),last=pages.length-1;
+   const clamp=n=>Math.min(last,Math.max(0,Math.trunc(n)||0));
+   const hash=location.hash.match(/^#page-(\d+)$/);
+   let at=clamp(hash?+hash[1]-1:saved.page),done=!!saved.done,scale=Math.max(0,Math.min(4,+get('nh_book_size',1)||0));
+   const chapterMap=new Map(chapters);
+   const html=i=>pages[i].map((t,k)=>k===0&&chapterMap.has(i)?`<h2>${esc(t)}</h2>`:`<p>${esc(t)}</p>`).join('');
+   shelf.innerHTML=`<div class="libDetail classicDetail">
+    <div class="libBack"><a class="inline" href="${esc(page())}">Kitoblarga qaytish</a>
+    <div class="libScale"><button id="smaller" aria-label="Matnni kichraytirish">A−</button><button id="larger" aria-label="Matnni kattalashtirish">A+</button>${mark(d)}</div></div>
+    <article class="panel classicPaper">
+     <header class="classicHead">${jacket(d)}<div><div class="libLabel">${d.level} · Inglizcha · ${d.pages} sahifa</div>
+      <h1 lang="en">${esc(d.title)}</h1><p lang="en">${esc(d.author)}</p></div></header>
+     <div class="classicTools">
+      ${chapters.length?`<select id="bookChapter" aria-label="Mundarija" lang="en">${chapters.map(([i,t])=>`<option value="${i}">${esc(t)}</option>`).join('')}</select>`:'<strong>Asl matn</strong>'}
+      <label><span>Sahifa</span><select id="bookPage" aria-label="Sahifani tanlash">${pages.map((_,i)=>`<option value="${i}">${i+1} / ${d.pages}</option>`).join('')}</select></label>
+     </div>
+     <div class="meter"><i id="bookMeter"></i></div>
+     <div class="classicText" id="bookText" lang="en" tabindex="-1"></div>
+     <div class="classicNav"><button class="btn sec sm" type="button" id="prevBook">Oldingi</button>
+      <span id="bookPosition" role="status"></span>
+      <button class="btn sm" type="button" id="nextBook">Keyingi</button></div>
+     <div class="classicEnd"><p id="bookState"></p><button id="printBook" type="button" class="inline">Chop etish / PDF</button></div>
+     <p class="bookPrintNote">Kitobni PDF qilish uchun chop etish oynasida PDF formatida saqlashni tanlang.</p>
+    </article></div>`;
+   const text=$('bookText'),prev=$('prevBook'),next=$('nextBook'),chapter=$('bookChapter');
+   function size(by){
+     scale=Math.max(0,Math.min(4,scale+by));text.style.fontSize=(1.125+scale*.125)+'rem';
+     $('smaller').disabled=!scale;$('larger').disabled=scale===4;
+     if(by)set('nh_book_size',scale)
+   }
+   function render(scroll){
+     text.innerHTML=html(at);
+     text.setAttribute('aria-label',(at+1)+'-sahifa');
+     $('bookPage').value=String(at);
+     if(chapter)chapter.value=String(chapters.filter(([k])=>k<=at).at(-1)?.[0]||0);
+     $('bookPosition').textContent=(at+1)+' / '+d.pages;
+     $('bookMeter').style.width=100*(at+1)/d.pages+'%';
+     prev.disabled=at===0;
+     next.textContent=at===last?(done?'Kitoblar':'Yakunlash'):'Keyingi';
+     const ok=set(progressKey,{...get(progressKey,{}),[d.id]:{page:at,done}});
+     $('bookState').textContent=ok?(done?'✓ O‘qilgan':(at+1)+'-sahifa saqlandi'):'Sahifani saqlab bo‘lmadi.';
+     try{history.replaceState({},'',page()+'&id='+d.id+'#page-'+(at+1))}catch{}
+     if(scroll){text.focus({preventScroll:true});text.scrollIntoView({block:'start',behavior:'instant'})}
+   }
+   function move(n){at=clamp(n);render(true)}
+   prev.onclick=()=>move(at-1);
+   next.onclick=()=>{
+     if(at<last)return move(at+1);
+     if(done){location.href=page();return}
+     done=true;render(false);NH.toast('Kitobni o‘qib tugatdingiz!')
+   };
+   $('bookPage').onchange=e=>move(+e.target.value);
+   if(chapter)chapter.onchange=e=>move(+e.target.value);
+   $('smaller').onclick=()=>size(-1);$('larger').onclick=()=>size(1);
+   document.addEventListener('keydown',e=>{
+    if(e.target.closest('select,input,button,a,dialog,textarea')||document.querySelector('dialog[open]')||e.altKey||e.metaKey||e.ctrlKey)return;
+    if(e.key==='ArrowLeft'&&at>0)move(at-1);
+    if(e.key==='ArrowRight'&&at<last)move(at+1)
+   });
+   function preparePrint(){
+     if($('printText'))return;
+     const doc=document.createElement('article');doc.id='printText';doc.lang='en';
+     doc.innerHTML=`<h1>${esc(d.title)}</h1><p>${esc(d.author)}</p>`+pages.map((_,i)=>html(i)).join('');
+     document.body.append(doc)
+   }
+   $('printBook').onclick=()=>{preparePrint();window.print()};
+   addEventListener('beforeprint',preparePrint);
+   addEventListener('afterprint',()=>$('printText')?.remove());
+   size(0);render(false)
+ }
+
  const back=()=>`<a class="inline" href="${esc(page())}">← Kutubxona</a>`;
  function showArticle(d){
   document.title=d.title+' · NovaEnglish Hub';
@@ -206,6 +312,9 @@
  }
  if(item){
   $('libTop').hidden=true;
-  if(item.parts)showArticle(item);else NH.showStory(item,page())
+  if(item.classic){
+   shelf.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b)saveBook(b)});
+   openBook(item)
+  }else if(item.parts)showArticle(item);else NH.showStory(item,page())
  }else browse()
 })();

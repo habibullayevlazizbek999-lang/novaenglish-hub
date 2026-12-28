@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kutubxona · Maqolalar, audio matnlar va multfilmlar — NovaEnglish Hub</title>
-<meta name="description" content="Kutubxona · Maqolalar, audio matnlar va multfilmlar · Ingliz tilini o‘zbekcha o‘rganing.">
+<title>Kutubxona · Kitoblar, maqolalar, audio matnlar va multfilmlar — NovaEnglish Hub</title>
+<meta name="description" content="Kutubxona · Kitoblar, maqolalar, audio matnlar va multfilmlar · Ingliz tilini o‘zbekcha o‘rganing.">
 <meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Kutubxona · Maqolalar, audio matnlar va multfilmlar — NovaEnglish Hub"><meta property="og:description" content="Kutubxona · Maqolalar, audio matnlar va multfilmlar · Ingliz tilini o‘zbekcha o‘rganing."><meta property="og:type" content="website"><meta property="og:locale" content="uz_UZ"><meta name="twitter:card" content="summary">
+<meta property="og:title" content="Kutubxona · Kitoblar, maqolalar, audio matnlar va multfilmlar — NovaEnglish Hub"><meta property="og:description" content="Kutubxona · Kitoblar, maqolalar, audio matnlar va multfilmlar · Ingliz tilini o‘zbekcha o‘rganing."><meta property="og:type" content="website"><meta property="og:locale" content="uz_UZ"><meta name="twitter:card" content="summary">
 <script src="config.js"></script>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101b20" media="(prefers-color-scheme: dark)">
@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="nova.css">
 <link rel="stylesheet" href="reading.css">
 <link rel="stylesheet" href="install.css">
+<link rel="stylesheet" href="path.css">
 </head>
 <body class="library">
 <a class="skip" href="#main">Asosiy mazmunga o‘tish</a>
@@ -34,8 +35,8 @@
   </div></div></header><nav class="tabbar" aria-label="Tezkor menyu"></nav>
 <main id="main" class="wrap" tabindex="-1">
  <div id="libTop">
-  <div class="libHeading"><div><h1>Kutubxona</h1><p>20 ta maqola · 14 ta audio matn · 7 ta multfilm</p></div>
-   <div class="libTools"><label class="libSearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="libSearch" type="search" maxlength="90" aria-label="Kutubxonadan qidirish" placeholder="Mavzu yoki so‘z"></label>
+  <div class="libHeading"><div><h1>Kutubxona</h1><p>16 ta kitob · 20 ta maqola · 14 ta audio matn · 7 ta multfilm</p></div>
+   <div class="libTools"><label class="libSearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="libSearch" type="search" maxlength="90" aria-label="Kutubxonadan qidirish" placeholder="Nom, muallif yoki so‘z"></label>
    <button id="bookmarks" type="button" aria-pressed="false">Saqlanganlar</button></div></div>
   <div class="libTypes" id="libTypes" role="group" aria-label="Material turi"></div>
   <div class="levelbar" id="levels" role="group" aria-label="Daraja yoki imtihon"></div>
@@ -52,7 +53,7 @@
  <div class="m-in"><h2 id="m-t"></h2><div id="m-b"></div><div class="m-act" id="m-a"></div></div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/app.js"></script><script src="js/hub.js"></script>
+<script src="js/app.js"></script><script src="js/hub.js"></script><script src="js/path.js"></script>
 <script>
 // Older app.js versions are still cache-first. Recheck the site's own registration on entry.
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller && navigator.onLine) {
@@ -68,6 +69,7 @@ if ('serviceWorker' in navigator && navigator.serviceWorker.controller && naviga
 <script defer src="js/stories.js"></script>
 <script defer src="js/pronounce.js"></script>
 <script defer src="js/story-reader.js"></script>
+<script defer src="js/books.js"></script>
 <script defer src="js/reading.js"></script>
 <script defer src="js/audio.js"></script>
 </body></html>

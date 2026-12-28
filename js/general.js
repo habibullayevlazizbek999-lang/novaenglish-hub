@@ -15,7 +15,7 @@
    }).join('')||`<p class="empty">${query?'Mos mavzu topilmadi. Boshqa so‘z yozing.':'Bu darajadagi barcha darslar tugallandi.'}</p>`;
  }
  filters(levels,active,s=>{
-   active=s;set('nh_level',s);$('q').value='';$('q').closest('.search').classList.remove('has');
+   active=s;if(!NH.path?.person()&&!NH.path?.result())set('nh_level',s);$('q').value='';$('q').closest('.search').classList.remove('has');
    try{history.replaceState({},'','?level='+s)}catch{}
    render()
  });

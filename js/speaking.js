@@ -3,7 +3,7 @@
  const AudioCtx=window.AudioContext||window.webkitAudioContext;
  let pos=0,ref,rec,ac,stream,source,recorder,timer,raf,token=0,key,busy=false,score=null;
  level.innerHTML=Object.keys(models).map(k=>`<option>${k}</option>`).join('');
- const pref=NH.get('nh_level','A1');
+ const pref=NH.path?.kids()?'A1':NH.path?.course()||NH.get('nh_level','A1');
  level.value=models[pref]?pref:'A1';
  function draw(raw){
    const w=canvas.width,h=canvas.height,steps=70;

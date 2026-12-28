@@ -1,56 +1,5 @@
-(() => {
+(()=>{
  const $=id=>document.getElementById(id);
- function refresh(){NH.home()}
- // Bu qisqa test boshlang‘ich mashqni tanlash uchun mo‘ljallangan.
- const questions=[
-  ['My name ___ Aziza.',['are','is','am','be'],1],
-  ['My parents ___ at home.',['is','am','are','be'],2],
-  ['I have ___ orange.',['an','a','any','some'],0],
-  ['My sister ___ to work by bus every day.',['going','go','is go','goes'],3],
-  ['We ___ a film last night.',['watch','watched','are watching','will watch'],1],
-  ['How ___ water do you drink every day?',['many','few','much','more'],2],
-  ['This bag is ___ than that one.',['heavy','heaviest','more heavy','heavier'],3],
-  ['I’ve lived here ___ 2019.',['since','for','during','from'],0],
-  ['When you called, I ___ dinner.',['cook','was cooking','have cooked','am cooking'],1],
-  ['If I ___ more free time, I would join a club.',['have','will have','having','had'],3],
-  ['The bridge ___ in 1986.',['was built','has built','is building','builds'],0],
-  ['She suggested ___ a taxi to the airport.',['to take','take','taking','took'],2],
-  ['By the time we arrived, the train ___.',['has left','had already left','will leave','leaves'],1],
-  ['I wish I ___ that email yesterday.',['don’t send','haven’t sent','hadn’t sent','won’t send'],2],
-  ['Not until the lights went out ___ how late it was.',['I realised','I had realised','I did realise','did I realise'],3],
-  ['It is vital that every applicant ___ the original form.',['submits to','submit','has submitting','is submit'],1],
-  ['Little ___ that her note would spark a debate.',['she did know','she had known','did she know','she knew'],2],
-  ['Which wording expresses the most cautious conclusion?',['The findings prove the claim.','The evidence is conclusive.','The claim is beyond dispute.','The findings may lend some support to the claim.'],3],
-  ['___ he known the price, he would have declined.',['Had','Were','Should','Did'],0],
-  ['The rule is more honoured in the breach than the observance. What happens?',['It is obeyed in secret.','It is broken more often than followed.','It is widely admired.','It has been abolished.'],1],
-  ['Which sentence avoids a dangling modifier?',['Having checked the figures, an error was obvious.','Having checked the figures, the chart was amended.','Having checked the figures, I amended the chart.','Having checked the figures, an amendment was made.'],2]
- ];
- let answers=[];
- function showQuestion(){
-  const i=answers.length, [prompt,options]=questions[i];
-  const actions=[{label:'Yopish',cls:'ghost'}];
-  if(i>0)actions.push({label:'Oldingi savol',cls:'sec',stay:true,fn:()=>{answers.pop();showQuestion()}});
-  NH.modal('Daraja testi',
-   '<div class="quiz-status"><p>Javobni tanlang</p><b>'+ (i+1)+' / '+questions.length+'</b></div>'+
-   '<progress max="21" value="'+i+'" aria-label="Javob berilgan savollar"></progress>'+
-   '<h3 lang="en" id="prompt" tabindex="-1">'+NH.esc(prompt)+'</h3><div class="quiz-options" lang="en">'+
-   options.map((o,j)=>'<button type="button"><span>'+ 'ABCD'[j]+'</span>'+NH.esc(o)+'</button>').join('')+'</div>',actions);
-  $('prompt').focus({preventScroll:true});
-  $('m-b').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{
-   answers.push(j);if(answers.length===questions.length)result();else showQuestion()
-  })
- }
- function start(){answers=[];showQuestion()}
- function result(){
-  const score=questions.filter((q,i)=>q[2]===answers[i]).length;
-  const level=score<5?'A1':score<9?'A2':score<13?'B1':score<17?'B2':score<20?'C1':'C2';
-  NH.set('nh_placement',{score,level,total:questions.length});NH.set('nh_level',level);NH.set('nh_current',0);NH.earn(questions.length,score);refresh();
-  const review=questions.map(([q,o,a],i)=>'<li lang="en">'+NH.esc(q)+(a!==answers[i]?'<small class="wrong">'+NH.esc(o[answers[i]])+' ✕</small>':'')+'<small>'+NH.esc(o[a])+' ✓</small></li>').join('');
-  const action={label:level+' darslari',href:'general.html?level='+level};
-  NH.modal('Taxminiy darajangiz · '+level,'<h3>'+score+' / 21 ta to‘g‘ri javob</h3><p>Bu qisqa test grammatika va so‘z boyligini baholaydi. Natija taxminiy.</p><details><summary>Javoblarni ko‘rish</summary><ol class="review">'+review+'</ol></details>',[{label:'Yopish',cls:'ghost'},{label:'Qaytadan',cls:'sec',stay:true,fn:start},action]);
- }
- $('test').onclick=start;
- if(location.hash==='#test')start();
  $('royxat').hidden=!window.NH_CONFIG?.form;
 })();
 

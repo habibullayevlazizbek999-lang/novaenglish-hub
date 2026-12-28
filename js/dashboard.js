@@ -12,17 +12,25 @@
    el.querySelectorAll('.rates button').forEach((btn,i)=>btn.onclick=()=>{NH.stopAudio();deck.rate(w,i+1);review()})
  }
  NH.home=()=>{
-   const level=get('nh_level',get('nh_placement',{}).level||'A1'),records=get('nh_lessons',{}),id=get('nh_current',0);
+   const kid=NH.path?.kids(),level=NH.path?.course()||get('nh_level',get('nh_placement',{}).level||'A1'),records=get('nh_lessons',{}),id=get(kid?'nh_kid':'nh_current',0);
    const list=NH.catalog.filter(d=>d.level===level);
-   const d=NH.catalog.find(a=>a.id===id&&a.level===level&&!records[id]?.done)||list.find(a=>!records[a.id]?.done)||NH.catalog.find(a=>!records[a.id]?.done)||list[0]||NH.catalog[0];
-   const w=get('nh_watch',{})[d.id]||{},pct=w.unlocked?100:Math.min(99,Math.floor((w.seen||0)*100/d.duration)),nick=get('nh_nick','');
+   const d=NH.catalog.find(a=>a.id===id&&a.level===level&&!records[id]?.done)||list.find(a=>!records[a.id]?.done)||list[0]||NH.catalog[0];
+   const w=get('nh_watch',{})[d.id]||{},pct=w.unlocked?100:Math.min(99,Math.floor((w.seen||0)*100/d.duration)),nick=NH.path?.person()?.first||get('nh_nick','');
    $('hello').textContent='Assalomu alaykum'+(nick?', '+nick:'')+'!';
    $('intro').textContent=`${d.level} daraja · ${list.filter(a=>records[a.id]?.done).length} / ${list.length} ta dars yakunlandi`;
    $('eyelabel').textContent=`Bugungi dars · ${d.level}`;
    $('subject').textContent=d.title.split(' · ')[0];
    $('pct').textContent=pct+'%';$('fillLesson').style.width=pct+'%';
    $('start').href='lesson.html?n='+d.id;$('start').innerHTML=(w.failed?'Qayta ko‘rish':pct?'Davom ettirish':'Darsni boshlash')+ico('arrow');
-   $('micIcon').innerHTML=ico('speaking');review()
+   $('micIcon').innerHTML=ico('speaking');
+   document.querySelector('.arena a').href=kid?'duel.html?kids=1':'duel.html';
+   document.querySelector('.task[href^="kutubxona.html"]').href=kid?'kutubxona.html?level=Kids':'kutubxona.html';
+   if(kid){
+     $('intro').textContent='Kids English · '+list.filter(a=>records[a.id]?.done).length+' / '+list.length+' ta dars yakunlandi';
+     $('start').href='kids.html';
+     $('start').textContent='Kids darslari'
+   }
+   review()
  };
  NH.home()
 })();

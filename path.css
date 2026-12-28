@@ -1,0 +1,75 @@
+/* Learning profile, placement and study plan */
+.pathModal{width:min(540px,94%);max-height:94dvh;overscroll-behavior:contain}
+.pathModal::backdrop{background:#11163882;backdrop-filter:blur(6px)}
+.pathModal h2{font-size:1.4rem;line-height:1.25;letter-spacing:-.035em;outline:0}
+.pathHead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px;background:linear-gradient(115deg,var(--bg2),color-mix(in srgb,var(--mint) 12%,var(--card)))}
+.pathHead h2{font-size:clamp(1.45rem,4vw,1.82rem)}
+.pathHead p{margin-top:6px;color:var(--muted);line-height:1.4}
+.pathHead img{width:24%;max-height:94px;object-fit:contain}
+.pathModal form,.pathBody{padding:22px 26px 14px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.pathBody{padding-bottom:24px}
+.pathModal form,.pathModal fieldset{border:0;margin:0;min-width:0;box-shadow:none}
+.pathModal fieldset{padding:0}
+.pathModal legend{font-size:.94rem;font-weight:660;margin-bottom:8px}
+.pathModal label{min-width:0}
+.pathModal .btn{width:100%;font-size:1rem}
+.pathModal progress{width:100%;height:8px;accent-color:var(--mint)}
+.pathClose{width:36px;height:36px;border-radius:50%;background:var(--bg);color:var(--text);font-size:1.4rem}
+.pathFields,.pathChoices,.pathDays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pathChoices button,.pathDays button{border:1px solid var(--line);border-radius:14px;min-height:46px;font-size:.94rem;line-height:1.25;font-weight:670}
+.pathChoices button{display:flex;gap:8px;padding:12px;align-items:center;text-align:left}
+.pathChoices img{width:26%;aspect-ratio:1;object-fit:contain}
+.pathChoices small{display:block;color:var(--muted);margin-top:4px;font-size:.8rem;font-weight:530}
+.pathDays{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+:is(.pathDays,.pathChoices) button:hover{border-color:var(--em)}
+:is(.pathDays,.pathChoices) [aria-pressed=true]{background:var(--bg2);color:var(--em);border-color:var(--em);box-shadow:inset 0 0 0 1px var(--em)}
+.pathPrivacy,.pathHint,.pathNotice,.pathStrip,.pathWho p,.pathPlan p,.pathPace p,.pathRow>span{color:var(--muted);font-size:.91rem;line-height:1.48}
+.pathHint{margin-top:-6px}
+.pathPrivacy{display:flex;gap:8px;align-items:flex-start;font-size:.85rem}
+.pathPrivacy svg,.pathStrip svg{flex-shrink:0;color:var(--em);width:19px;height:19px}
+.pathSkip{color:var(--muted);font-weight:615;min-height:40px;margin-top:-9px}
+.pathSkip:hover{color:var(--em)}
+.pathNotice{padding:13px 16px;background:var(--bg);border-radius:12px;color:var(--text)}
+#pathError{padding:12px 20px;color:var(--rose)}
+.pathRow,.pathWho,.pathStrip,.pathStrip>div,.pathActions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pathRow,.pathStrip{justify-content:space-between}
+.pathWho,.pathStrip>div{flex-wrap:nowrap;min-width:0}
+.pathStrip,.pathPlan,.pathAccount{padding:18px 22px;background:var(--card);border-radius:18px;border:1px solid var(--line);margin:0 0 18px;box-shadow:var(--lift);overflow-wrap:anywhere}
+.pathStrip{padding:12px 18px}
+.pathStrip b{color:var(--text)}
+.pathStrip small{display:block;font-size:.87rem}
+.pathStrip a,.pathPlan .inline{font-size:.92rem}
+.pathAvatar{display:grid;place-items:center;border-radius:18px;font-size:1.15rem;letter-spacing:-.035em;width:54px;height:54px;background:var(--bg2);color:var(--em);font-weight:800;flex:none}
+.pathAccount h2,.pathPlan h2{font-size:1.19rem;margin:0 0 4px;letter-spacing:-.026em}
+.pathPace{display:grid;gap:9px}
+.pathPlan .pathPace,.pathPlan details{margin-top:14px}
+.pathPlan .meter,.pathPace .meter{width:100%;background:var(--bg2);height:8px}
+.pathActions{margin-top:14px}
+.pathPlan details,.pathModal details{padding:0;background:transparent;border:0}
+.pathPlan summary,.pathModal summary{font-size:.96rem;color:var(--em);padding:10px 0}
+.pathPlan details .pathRow{border-top:1px solid var(--line);padding:10px 0}
+.pathKidsBooks{margin:20px 0}
+@media(max-width:600px){
+ .pathHead{padding:15px 18px;gap:8px}.pathHead img{max-height:76px}
+ .pathModal form,.pathBody{padding:16px;gap:13px}
+ .pathFields,.pathChoices{gap:8px}
+ .pathChoices button{padding:9px 8px;gap:5px;font-size:.89rem}.pathChoices img{width:24%}
+ .pathModal input,.pathModal select{font-size:1rem;padding-left:10px;min-height:44px}
+ .pathFields input{padding-right:6px}
+ .pathWho{flex:1 1 160px}
+ .pathAccount,.pathPlan,.pathStrip{padding:14px;margin-bottom:14px}
+ .pathModal .quiz-options button{padding:10px;gap:9px}
+ .pathRow{gap:8px}
+ .pathHead p{font-size:.93rem}
+ .pathModal h2{font-size:1.23rem}
+ .pathHead h2{font-size:1.43rem}
+ .welcome:has(#test:not([hidden])){flex-wrap:wrap}
+}
+@media(max-width:370px){
+ .pathHead img{width:20%}
+ .pathChoices button{display:block}
+ .pathChoices img{display:none}
+ .pathChoices small{font-size:.79rem}
+ .pathFields{grid-template-columns:1fr}
+ .pathModal form{gap:11px}
+}

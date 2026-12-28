@@ -133,3 +133,68 @@
  .libIntro{grid-template-columns:68px 1fr}
  .libIntro h1{font-size:1.21rem}
 }
+
+/* Classics */
+.libTypes .glyph{width:20px;height:20px}
+.classicInfo{color:var(--muted);font-size:.92rem;margin:-6px 0 20px;line-height:1.5}
+.classicCover{aspect-ratio:2/3;overflow:hidden;border-radius:4px 10px 10px 4px;position:relative;box-shadow:0 2px 0 var(--card),0 3px 0 var(--line),0 10px 16px -8px #16223c65;background:var(--bg2);width:100%;max-width:152px;justify-self:center}
+.classicCover div{position:absolute;inset:-1%;background-image:url(assets/classics.webp);background-repeat:no-repeat;background-size:400% 400%;background-position:calc(var(--col)*100%/3) calc(var(--row)*100%/3)}
+.classicCover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0004,transparent 3%,#0004 5%,#fff2 6%,transparent 8%);border:1px solid #0001;border-radius:inherit}
+.libCard.classic>a{grid-template-columns:minmax(84px,31%) minmax(0,1fr);padding:19px;gap:22px}
+.classic .libCopy strong{display:block;font-size:.91rem;color:var(--text);font-weight:550;margin-bottom:10px}
+.classic .libCopy h2{padding-right:12px;line-height:1.16}
+.classic .meter{width:90%;height:5px;margin-bottom:9px}
+.classicDetail .libBack{gap:10px;flex-wrap:wrap}
+.classicPaper.panel{padding:clamp(20px,4vw,48px)}
+.classicHead{display:flex;align-items:center;gap:23px;margin-bottom:22px}
+.classicHead .classicCover{width:20%;max-width:96px;flex:none}
+.classicHead h1{font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.15;margin:6px 0;letter-spacing:-.035em}
+.classicTools,.classicNav,.classicEnd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.classicTools>select{flex:1 1 230px;min-width:0;width:100%;max-width:100%;text-overflow:ellipsis}
+.classicTools select{min-height:44px;padding-block:8px}
+.classicTools label{display:flex;align-items:center;gap:10px;min-width:0}
+.classicTools label select{width:auto}
+.classicPaper>.meter{width:100%;height:6px;margin:18px 0}
+.classicText{scroll-margin-top:calc(var(--bar) + 18px);padding:8px 0 16px;outline:0;overflow-wrap:anywhere}
+.classicText p,#printText p{font-family:Georgia,"Times New Roman",serif;font-size:inherit;white-space:pre-line;line-height:1.74;margin:0 0 .94em;color:var(--text);letter-spacing:normal}
+.classicText h2{font-size:1.25em;line-height:1.3;font-family:Georgia,serif;letter-spacing:0;margin-bottom:.88em}
+.classicNav{border-top:1px solid var(--line);padding:18px 0;font-weight:650;gap:6px}
+.classicNav button{min-width:112px}
+.classicEnd{padding:12px 0}
+.classicEnd p,.classicNav span,.bookPrintNote{font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.classicEnd .inline{font-size:.94rem}
+.classicPaper p.bookPrintNote{font-size:.85rem}
+#printText{display:none}
+@media(max-width:770px){
+ .libTypes{gap:12px}
+ .libTypes button{font-size:.88rem}
+ .libCard.classic>a{padding:15px;gap:15px}
+}
+@media(max-width:620px){
+ .libTypes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+ .libTypes button{justify-content:center;min-height:43px;font-size:.9rem}
+ .libTypes button .glyph,.libTypes button .i{display:block;width:17px;height:17px}
+ .libCard.classic>a{padding:14px;grid-template-columns:30% minmax(0,1fr)}
+ .classic .libCopy h2{font-size:1.12rem}
+ .classic .libCopy p{font-size:.88rem}
+ .classicHead{gap:14px}.classicHead h1{font-size:1.34rem}
+ .classicTools label:only-of-type{justify-content:space-between}
+ .classicTools:has(#bookChapter) label{width:100%}
+ .classicTools>strong{display:none}
+ .classicTools label{width:100%}
+ .classicNav button{min-width:0;padding-inline:13px}
+ .classicPaper.panel{padding:16px}
+}
+@media(max-width:365px){
+ .libTypes button .glyph,.libTypes button .i{display:none}
+ .classicNav button{padding-inline:8px;font-size:.88rem}
+ .classicHead .classicCover{display:none}
+}
+@media print{
+ html:has(#printText),body:has(#printText){padding:0!important;margin:0!important;overflow:visible!important;background:white!important;color:black!important;display:block!important}
+ body:has(#printText)>:not(#printText){display:none!important}
+ #printText{display:block!important;font:12pt Georgia,serif;color:black}
+ #printText h1{font:700 22pt Georgia,serif}
+ #printText h2{break-after:avoid;margin:18pt 0 10pt;font:700 16pt Georgia,serif}
+ #printText p{color:black;line-height:1.4;widows:3;orphans:3}
+}

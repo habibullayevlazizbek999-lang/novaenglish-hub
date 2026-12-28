@@ -1,4 +1,4 @@
-# NovaEnglish Hub v9
+# NovaEnglish Hub v10
 
 Ingliz tilini o‘zbekcha tushuntirishlar bilan mustaqil mashq qilish uchun statik veb-ilova. HTML, CSS va JavaScript ishlatilgan. Darslar, rasmlar, audiolar va videolar arxiv ichida. Loyiha uchun paket o‘rnatish yoki kompilyatsiya qilish talab qilinmaydi.
 
@@ -22,12 +22,20 @@ Hostingda `index.html` va barcha ichki papkalar tuzilishini saqlang. MP4 (H.264 
 | Grammatika | 12 zamon shakli, modal fe’llar, shart gaplar va boshqa mavzularga videohavolalar |
 | Kids English | 8 ta videodars, 100 ta rasmli so‘z, talaffuz, so‘z topish va duel |
 | Lug‘at | Dars va maqolalardagi inglizcha–o‘zbekcha juftliklar. Ikki tilda qidirish, daraja filtri, talaffuz, xatcho‘plar va test |
-| Kutubxona | 20 ta ovozli maqola, 14 ta qisqa audio matn va 7 ta multfilm. Maqolalar uchun jami 130 ta savol |
+| Kutubxona | 16 ta inglizcha kitob, 20 ta ovozli maqola, 14 ta qisqa audio matn va 7 ta multfilm. Maqolalar uchun jami 130 ta savol |
 | Aqlli kartalar | 112 ta kartadan kuniga 10 ta yangi so‘z. Probel bilan javob ochiladi, 1, 2, 3 tugmalari bilan baholanadi |
 | Duel | Kids rejimida kompyuter yoki bir qurilmada ikki kishi uchun 15 soniyali savollar. Umumiy bo‘limda qo‘shimcha onlayn rejim bor |
 | IELTS | Academic va General Training. Listening 4 qism va 40 savol. Reading 3 qism va 40 savol. Writing 2 topshiriq. Speaking 3 qism. |
 | CEFR Multilevel | O‘zbekiston milliy imtihoniga tayyorlov. Listening 6 qism va 35 savol. Reading 5 qism va 35 savol. Writing 2 qismda 3 matn. Speaking 1.1, 1.2, 2 va 3. |
 | Profil | Kunlik faollik, darajalar kesimida natijalar, tugallangan materiallar va xatcho‘plar |
+
+## Profil va o‘quv rejasi
+
+Birinchi tashrifda ism, familiya va yo‘nalish so‘raladi. Kids uchun familiya ixtiyoriy va test kerak emas. Profil ismi duel taxallusidan alohida saqlanadi. “Keyinroq” tugmasi shu oynada profilsiz foydalanish imkonini beradi. Profil, test, reja va o‘qilgan sahifalar shu brauzerda saqlanadi. Turli qurilmalar va domenlar o‘rtasida sinxronlash yo‘q.
+
+Darajani bilgan o‘quvchi A1–C2 ni qo‘lda tanlashi yoki 21 savolli testni ishlashi mumkin. Testni yopib, keyin davom ettirsa bo‘ladi. Natijadan keyin 7, 14, 30, 60, 90 kun yoki 1–365 kun orasida boshqa muddat tanlanadi. Har bir kun 24 soat. O‘quvchi aniqlangan darajadagi 20 ta darsga o‘tadi. Boshqa darslarga kirish test natijasini o‘zgartirmaydi.
+
+Muddat tugagach, bosh sahifa, profil yoki darslar bo‘limida qayta test taklif qilinadi. Ikki savollar to‘plami almashib keladi va javoblar aralashtiriladi. Profil oxirgi 25 natijani saqlaydi. Test o‘quvchiga mos mavzularni tavsiya qilish uchun mo‘ljallangan. Natija taxminiy, muddat qurilma soatiga bog‘liq.
 
 ## Bot bilan duel
 
@@ -42,6 +50,31 @@ O‘yinda 10 ta savol bor. Har biriga 10 soniya, Kids rejimida 15 soniya berilad
 Kompyuterda ommaviy GitHub Pages manzili uchun QR-kod ko‘rsatiladi. Domenni almashtirsangiz, `install-qr.svg` va `js/install.js` dagi QR-kod manzilini birga yangilang. Natijalar foydalanuvchining brauzerida saqlanadi. Ayrim qurilmalarda ilova va brauzer alohida xotiradan foydalanishi mumkin. Audio va videolarni ijro etish uchun internet talab qilinishi mumkin.
 
 ## Kutubxona
+
+[Kitoblar](kutubxona.html?view=books) bo‘limida to‘liq inglizcha matn, daraja bo‘yicha tavsiya, muallif yoki nom bo‘yicha qidirish, xatcho‘p, matn o‘lchami, sahifani eslab qolish va boblar bo‘yicha o‘tish mavjud. “Chop etish / PDF” butun asarni chop etish oynasiga tayyorlaydi. PDF sifatida saqlash imkoniyati brauzerga bog‘liq. Matnlar oflayn keshga kiradi. Yangi muqova rasmlari ilova uchun tayyorlangan.
+
+### Inglizcha asarlarning matn manbalari
+
+Quyidagi GITenberg nashrlaridan asarlarning matni ajratildi. Nashriyot e’lonlari, texnik yozuvlar va asl rasmlar kiritilmadi. O‘qishga qulay bo‘lishi uchun matnlar qayta sahifalandi. Darajalar tavsiyaviy.
+
+- [The Tale of Peter Rabbit](https://github.com/GITenberg/The-Tale-of-Peter-Rabbit_14838/blob/master/14838.txt)
+- [The Tale of Tom Kitten](https://github.com/GITenberg/The-Tale-of-Tom-Kitten_14837/blob/master/14837.txt)
+- [The Tale of Benjamin Bunny](https://github.com/GITenberg/The-Tale-of-Benjamin-Bunny_14407/blob/master/14407.txt)
+- [A Apple Pie](https://github.com/GITenberg/A-Apple-Pie_15809/blob/master/15809.txt)
+- [Old Mother Hubbard and Her Dog](https://github.com/GITenberg/Old-Mother-Hubbard-and-Her-Dog_23348/blob/master/23348.txt)
+- [The Little Red Hen](https://github.com/GITenberg/The-Little-Red-HenAn-Old-English-Folk-Tale_18735/blob/master/18735.txt)
+- [The Three Bears](https://github.com/GITenberg/The-Three-Bears_23322/blob/master/23322.txt)
+- [The Story of the Three Little Pigs](https://github.com/GITenberg/The-Story-of-the-Three-Little-Pigs_18155/blob/master/18155.txt)
+- [Aesop’s Fables](https://github.com/GITenberg/Aesop-s-Fables_28/blob/master/28.txt)
+- [The Wonderful Wizard of Oz](https://github.com/GITenberg/The-Wonderful-Wizard-of-Oz_55/blob/master/55.txt)
+- [Alice’s Adventures in Wonderland](https://github.com/GITenberg/Alice-s-Adventures-in-Wonderland_11/blob/master/11-0.txt)
+- [The Happy Prince and Other Tales](https://github.com/GITenberg/The-Happy-Prince-and-Other-Tales_902/blob/master/902-0.txt)
+- [A Christmas Carol](https://github.com/GITenberg/A-Christmas-Carol_46/blob/master/46-0.txt)
+- [The Time Machine](https://github.com/GITenberg/The-Time-Machine_35/blob/master/35-0.txt)
+- [Dr. Jekyll and Mr. Hyde](https://github.com/GITenberg/The-Strange-Case-of-Dr.-Jekyll-and-Mr.-Hyde_43/blob/master/43-0.txt)
+- [The Yellow Wallpaper](https://github.com/GITenberg/The-Yellow-Wallpaper_1952/blob/master/1952-0.txt)
+
+### Maqolalar va media
 
 [Maqolalar](kutubxona.html) dastlab barcha darajalarni ko‘rsatadi. Avvalgi `library.html` havolalari daraja, maqola, qidiruv va bo‘limni saqlab, yangi sahifaga o‘tadi. Brauzerda eski sahifa qolsa, internetga ulanib [yangi manzilni](kutubxona.html?level=Barchasi) oching. Brauzer ma’lumotlarini o‘chirmang.
 
