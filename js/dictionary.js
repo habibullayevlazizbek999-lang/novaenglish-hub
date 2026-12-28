@@ -1,7 +1,7 @@
 (()=>{
  const {$,esc,params,norm,levels,filters,search,vocab,saved,favKey,quiz,fromWords,summary,activity,icon}=Course;
  const items=new Map();
- for(const d of [...NH.catalog,...NH.stories])for(const [w,uz] of d.words){
+ for(const d of [...NH.catalog,...NH.stories,...NH.articles])for(const [w,uz] of d.words){
    const k=favKey(w,uz);
    if(!items.has(k))items.set(k,{k,w,uz,tags:new Set(),links:new Map()});
    const item=items.get(k);item.tags.add(d.level);

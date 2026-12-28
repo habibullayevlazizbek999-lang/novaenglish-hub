@@ -1,6 +1,6 @@
 // NovaEnglish Hub • mahalliy kesh
 const prefix='nh-'+self.registration.scope+'-';
-const version=prefix+'v7-749d4c41ab8d';
+const version=prefix+'v8-8240bf349b75';
 const core=[
  "404.html",
  "academy.css",
@@ -14,6 +14,7 @@ const core=[
  "assets/activity-2.webp",
  "assets/brand.svg",
  "assets/nova.webp",
+ "assets/reading.webp",
  "assets/sky.webp",
  "assets/track-0.webp",
  "assets/track-1.webp",
@@ -175,6 +176,7 @@ const core=[
  "js/academy.js",
  "js/acoustic.js",
  "js/app.js",
+ "js/articles.js",
  "js/asr.js",
  "js/audio.js",
  "js/cards.js",
@@ -199,6 +201,7 @@ const core=[
  "js/player.js",
  "js/profile.js",
  "js/pronounce.js",
+ "js/reading.js",
  "js/segments.js",
  "js/speaking.js",
  "js/stories.js",
@@ -211,6 +214,7 @@ const core=[
  "nova.css",
  "profile.css",
  "profile.html",
+ "reading.css",
  "speaking.html",
  "style.css"
 ];

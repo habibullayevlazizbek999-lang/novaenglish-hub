@@ -1,0 +1,135 @@
+/* Kutubxona */
+.library #main{--width:1136px;min-width:0;padding-top:30px}
+.libHeading,.libTools,.libTypes,.libCount,.libSearch,#bookmarks,.libTypes button,.libStats,.libAction,.libBack,.libScale,.libIntro,.libGuide,.libGuide>div,.chapterHeading,.libSources a{display:flex;align-items:center;gap:10px}
+.libHeading,.libCount,.libBack,.libGuide,.chapterHeading{justify-content:space-between}
+.libHeading{gap:20px;flex-wrap:wrap}
+.libHeading h1{font-size:clamp(1.85rem,3.4vw,2.4rem);letter-spacing:-.045em}
+.libHeading p{color:var(--muted);margin-top:6px;font-size:.94rem}
+.libTools{max-width:100%}
+.libSearch,#bookmarks{background:var(--card);border:1px solid var(--line);border-radius:13px;min-height:46px;padding:9px 14px;font-size:.93rem;color:var(--muted)}
+.libSearch{min-width:0}.libSearch svg{flex:none}.libSearch:focus-within{border-color:var(--em);box-shadow:0 0 0 2px var(--bg2)}
+.libSearch input{min-width:0;min-height:0;height:24px;padding:0;outline:0;border:none;background:transparent;color:var(--text);width:200px;max-width:100%}
+.libSearch input::placeholder{color:var(--muted)}
+#bookmarks{font-weight:630;color:var(--text);gap:7px;flex:none}
+#bookmarks b{color:var(--em);background:var(--bg2);font-size:.8rem;border-radius:7px;padding:2px 7px}
+#bookmarks[aria-pressed=true],#bookmarks:hover,.libScale button:hover,.libMark:hover,.libMark[aria-pressed=true]{color:var(--em);background:var(--bg2);border-color:var(--em)}
+.libTypes{border-bottom:1px solid var(--line);gap:28px;margin:20px 0}
+.libTypes button{position:relative;min-height:52px;font-weight:645;color:var(--muted);gap:8px}
+.libTypes button:is([aria-pressed=true],:hover){color:var(--em)}
+.libTypes button[aria-pressed=true]:after{position:absolute;inset:auto 0 -1px;height:3px;content:"";background:currentColor;border-radius:10px}
+.library #levels{margin:0;gap:7px}
+.library #levels button{flex:none;min-width:53px;border-radius:11px;font-size:.9rem;min-height:40px;padding:8px 15px}
+.library #levels button:nth-last-child(-n+2):nth-child(n+9):not([aria-pressed=true]){background:var(--bg2);color:var(--em);border-color:transparent}
+.libCount{margin:28px 0 16px;font-size:1.1rem}.libCount span{color:var(--green);font-size:.9rem}
+.libGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.libCard{border-radius:21px;box-shadow:var(--lift);min-width:0;position:relative;background:var(--card);border:1px solid var(--line);transition:.18s}
+.libCard:hover{box-shadow:var(--hover);border-color:color-mix(in srgb,var(--em) 45%,var(--card));transform:translateY(-2px)}
+.libCard>a{display:grid;grid-template-columns:minmax(130px,37%) minmax(0,1fr);align-items:center;min-height:100%;padding:15px;gap:20px;border-radius:inherit}
+.libCover{width:100%;aspect-ratio:1;overflow:hidden;position:relative;border-radius:15px;background:var(--bg2);object-fit:cover}
+.libCover span{position:absolute;inset:-1.5%;background:url("assets/reading.webp") no-repeat;background-size:400% 400%;background-position:calc(var(--x)*100%/3) calc(var(--y)*100%/3)}
+.libCopy{align-self:stretch;display:flex;justify-content:center;align-items:flex-start;min-width:0;overflow-wrap:anywhere;padding:4px 3px 1px 0;flex-direction:column}
+.libLabel{color:var(--em);font-size:.82rem;font-weight:710;line-height:1.4;min-height:24px;padding-right:30px}
+.libCard h2{font-size:clamp(1.18rem,1.65vw,1.42rem);line-height:1.19;margin:6px 0 7px;text-wrap:pretty;letter-spacing:-.034em}
+.libCard p,.libIntro p,.libGuide,.libSources p,#libTest>p{color:var(--muted);line-height:1.5;font-size:.92rem}
+.libCard p{margin-bottom:14px}
+.libStats{gap:6px;font-variant-numeric:tabular-nums;font-size:.83rem;color:var(--muted);margin-top:auto;font-weight:550}
+.libStats svg{width:17px;height:17px;flex:none}
+.libAction{font-size:.92rem;margin-top:10px;color:var(--em);font-weight:685;gap:6px}
+.libAction.passed,.libPlaying .chapterHeading{color:var(--green)}
+.libAction .glyph{width:17px;height:17px}
+.libMark,.libScale button,.chapterHeading button{border:1px solid var(--line);border-radius:11px;display:grid;place-items:center;background:var(--card);color:var(--muted);height:40px;min-width:40px;flex:none;transition:.18s}
+.libMark svg{width:19px;height:19px}
+.libCard .libMark{position:absolute;right:9px;top:8px;border-color:transparent;background:transparent}
+.libCard .libMark:hover{background:var(--bg2)}
+.libCard.short>a{grid-template-columns:52px 1fr;align-items:start}
+.libShort{width:52px;height:52px;display:grid;place-items:center;color:var(--em);background:var(--bg2);border-radius:15px}
+.libEmpty{text-align:center;padding-block:56px}.libPractice{margin-top:26px}
+.libDetail{max-width:860px;margin:0 auto}
+.libBack{margin-bottom:15px}
+.libScale{gap:7px}.libScale button{font-weight:660;color:var(--text);font-size:.97rem}
+.libScale button:disabled{opacity:.45}
+.libPaper{padding:clamp(20px,4vw,48px);padding-top:clamp(20px,3.2vw,38px);overflow-wrap:anywhere}
+.libIntro{gap:26px}
+.libIntro .libCover{flex:0 0 24%}
+.libIntro h1{font-size:clamp(1.65rem,3.2vw,2.4rem);letter-spacing:-.042em;margin:10px 0;text-wrap:pretty}
+.libIntro p{font-size:1rem}.libIntro .libStats{margin-top:12px;font-size:.88rem}
+.libPlayer{margin:20px 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);position:sticky;top:var(--bar);padding:12px 0 0;z-index:4}
+.libPlayer audio{width:100%;height:44px}
+.libPlayer select{height:40px;min-width:82px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding-inline:8px;font-size:.9rem;cursor:pointer}
+.libPlayer .meter{grid-column:1/-1;height:4px}.libPlayer .meter i{width:0;transition:width .14s}
+.libGuide{flex-wrap:wrap;border-bottom:1px solid var(--line);padding-block:14px}
+.libGuide a,.libSources a{color:var(--em);font-weight:655;min-height:36px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.libGuide>div{gap:18px}
+.libChapter,#libWords,#libTest,#libQuiz{scroll-margin-top:85px}
+.libChapter{padding:32px 0 0}
+.chapterHeading{margin-bottom:16px}
+.chapterHeading h2,#libWords h2,#libTest>h2{font-size:1.38rem;letter-spacing:-.029em;margin:0;text-wrap:pretty}
+.chapterHeading button{background:var(--bg2);color:var(--em);border-color:transparent}
+.libPlaying .chapterHeading button{background:var(--green);color:var(--card)}
+.libChapter p{font-family:Georgia,"Times New Roman",serif;letter-spacing:.004em;font-weight:400;font-size:calc(var(--reader-size) * 1.09);line-height:1.8;margin:0 0 1em}
+[data-kids=true] .libChapter p{font-family:Inter,system-ui,sans-serif;font-size:calc(var(--reader-size)*1.05);line-height:1.87}
+.libTerm{font:inherit;color:inherit;border-bottom:0;text-decoration:underline dotted var(--em);text-decoration-thickness:1.5px;text-underline-offset:4px;display:inline;line-height:1.45;max-width:100%;white-space:normal}
+.libTerm:is(:focus,:hover){background:var(--bg2);color:var(--em)}
+.libChapter details{padding:12px 16px;border-radius:13px;background:var(--bg);border:0;margin:0}
+.libChapter summary{color:var(--em);font-size:.93rem;padding:0;min-height:26px}
+.libChapter details div{line-height:1.7;margin-top:10px}
+.libSources,#libWords,#libTest{margin-top:30px;border-top:1px solid var(--line);padding-top:24px}
+.libSources p{margin:5px 0}.libSources a{margin-right:18px;font-size:.94rem}
+#libWords .vocab{margin-top:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.library #modal .vocab{grid-template-columns:minmax(0,1fr)}
+#libTest>p{margin:8px 0 15px}
+#libTest .testbox{margin-top:10px}
+@media(min-width:941px) and (max-width:1190px),(min-width:720px) and (max-width:925px){
+ .libCard>a{padding:12px;gap:13px;grid-template-columns:33% minmax(0,1fr)}
+ .libCard .libCover{align-self:start;margin-top:5px}
+ .libCard.short>a{grid-template-columns:1fr}.libShort{display:none}.libGrid{gap:14px}
+}
+@media(max-width:719px){
+ .library #main{padding-top:18px}
+ .libHeading{gap:16px}.libHeading h1{font-size:1.75rem}
+ .libHeading p{font-size:.85rem}
+ .libTools{width:100%;gap:7px}.libSearch{flex:1;gap:6px}.libSearch,#bookmarks{font-size:.82rem;padding:8px 10px;min-height:43px}
+ .libSearch input{flex:1;width:100%;font-size:1rem}
+ #bookmarks .i{height:17px;width:17px}#bookmarks b{padding-inline:5px}
+ .libTypes{gap:12px;justify-content:space-between;margin:12px 0 16px}
+ .libTypes button{font-size:.89rem;gap:5px;min-height:45px}
+ .libTypes .i{height:17px;width:17px}
+ .library #levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .library #levels:has(button:nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .library #levels button{min-width:0;padding:7px 1px;font-size:.83rem}
+ .libGrid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .libCard>a{padding:13px;gap:14px;grid-template-columns:32% minmax(0,1fr)}
+ .libCount{margin:20px 0 12px;font-size:1rem}
+ .libCard h2{font-size:1.16rem;margin:5px 0 7px}
+ .libCard p{font-size:.86rem;margin-bottom:10px}
+ .libCard .libMark{right:4px;top:4px}
+ .libStats,.libLabel{font-size:.78rem}.libAction{font-size:.87rem;margin-top:9px}
+ .libPaper{padding:18px}
+ .libIntro{gap:14px;display:grid;grid-template-columns:85px 1fr}
+ .libIntro>div:last-child{display:contents}
+ .libIntro .libCover{grid-row:1/3}.libIntro .badge{justify-self:start;font-size:.78rem;align-self:end}
+ .libIntro h1{margin:0;font-size:1.4rem;align-self:start}.libIntro p,.libIntro .libStats{grid-column:1/-1;margin:0;font-size:.9rem}
+ .libPlayer{margin-top:6px;gap:6px}.libPlayer select{padding-inline:5px;font-size:.83rem;min-width:64px}
+ .libGuide{padding-block:10px;gap:3px;font-size:.86rem}
+ .libChapter{padding-top:25px}.chapterHeading{margin-bottom:10px}
+ .libChapter p{font-size:var(--reader-size);line-height:1.73}
+ #libWords .vocab{grid-template-columns:minmax(0,1fr)}
+ #libTest .testbox{padding:14px}
+}
+@media(max-width:520px){
+ .libTypes .i,.libShort{display:none}
+ .libCard.short>a{grid-template-columns:1fr}
+ .libCard>a{align-items:start}.libCard .libCover{margin-top:4px}
+ .library #levels button:first-child{font-size:.74rem}
+ .libPaper{padding:16px;margin-inline:-5px}
+ .libBack{margin-bottom:12px}
+ .libPlayer audio{height:42px}
+}
+@media(max-width:370px){
+ #bookmarks .i,.libSearch svg{display:none}
+ .libTypes button{font-size:.8rem}.libTypes{gap:3px}
+ .library #levels button:first-child{font-size:.66rem}
+ .libCard>a{grid-template-columns:27% 1fr;gap:10px}
+ .libIntro{grid-template-columns:68px 1fr}
+ .libIntro h1{font-size:1.21rem}
+}

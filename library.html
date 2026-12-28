@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Multfilmlar va matnlar — NovaEnglish Hub</title>
-<meta name="description" content="Multfilmlar va matnlar · Ingliz tilini o‘zbekcha o‘rganing.">
+<title>Kutubxona · Maqolalar, audio matnlar va multfilmlar — NovaEnglish Hub</title>
+<meta name="description" content="Kutubxona · Maqolalar, audio matnlar va multfilmlar · Ingliz tilini o‘zbekcha o‘rganing.">
 <meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Multfilmlar va matnlar — NovaEnglish Hub"><meta property="og:description" content="Multfilmlar va matnlar · Ingliz tilini o‘zbekcha o‘rganing."><meta property="og:type" content="website"><meta property="og:locale" content="uz_UZ"><meta name="twitter:card" content="summary">
+<meta property="og:title" content="Kutubxona · Maqolalar, audio matnlar va multfilmlar — NovaEnglish Hub"><meta property="og:description" content="Kutubxona · Maqolalar, audio matnlar va multfilmlar · Ingliz tilini o‘zbekcha o‘rganing."><meta property="og:type" content="website"><meta property="og:locale" content="uz_UZ"><meta name="twitter:card" content="summary">
 <script src="config.js"></script>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101b20" media="(prefers-color-scheme: dark)">
@@ -17,7 +17,8 @@
 <link rel="preload" as="font" href="assets/Inter.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="academy.css">
-<link rel="stylesheet" href="nova.css"></head>
+<link rel="stylesheet" href="nova.css">
+<link rel="stylesheet" href="reading.css"></head>
 <body class="library">
 <a class="skip" href="#main">Asosiy mazmunga o‘tish</a>
 <header id="nav"><nav id="menu" aria-label="Asosiy menyu"></nav><div class="top">
@@ -26,8 +27,17 @@
 <div class="tools"><button id="power" type="button" aria-label="Kunlik streak, HP va XP"></button><button id="theme" type="button" class="round" aria-label="Tun rejimi"><svg class="i i-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9.3 9.3 0 0 1 11 3 9.1 9.1 0 1 0 21 13Z"/></svg><svg class="i i-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
    <button id="burger" type="button" class="round" aria-label="Menyu" aria-controls="menu" aria-expanded="false"><svg class="i i-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </div></div></header><nav class="tabbar" aria-label="Tezkor menyu"></nav>
-<main id="main" tabindex="-1"><div class="phero tint1"><div class="wrap"><div><span class="badge">Kids · A1 – C2</span><h1>Kutubxona</h1><p class="lead">Multfilm tomosha qiling, matnni tinglang yoki o‘qing. Oxirida savollarga javob bering.</p></div><img src="assets/track-0.webp" width="144" height="144" alt=""></div></div>
-<section class="wrap"><div class="levelbar" id="levels" aria-label="Darajani tanlang"></div><div id="shelf"></div></section></main>
+<main id="main" class="wrap" tabindex="-1">
+ <div id="libTop">
+  <div class="libHeading"><div><h1>Kutubxona</h1><p>20 ta maqola · 14 ta audio matn · 7 ta multfilm</p></div>
+   <div class="libTools"><label class="libSearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="libSearch" type="search" maxlength="90" aria-label="Kutubxonadan qidirish" placeholder="Mavzu yoki so‘z"></label>
+   <button id="bookmarks" type="button" aria-pressed="false">Saqlanganlar</button></div></div>
+  <div class="libTypes" id="libTypes" role="group" aria-label="Material turi"></div>
+  <div class="levelbar" id="levels" role="group" aria-label="Daraja yoki imtihon"></div>
+  <div class="libCount" role="status"><b id="matchCount"></b><span id="completion"></span></div>
+ </div>
+ <div id="shelf"></div>
+</main>
 <footer><div class="wrap">
  <span>© 2026 NovaEnglish Hub</span>
  <nav aria-label="Qo‘shimcha havolalar"><a href="index.html#yonalish">Yo‘nalishlar</a><a href="index.html#ishlash">Mashqlar</a><a href="index.html#savol">Savollar</a><a href="index.html#royxat" id="formlink" hidden>Kutish ro‘yxati</a><a data-soc="telegram" hidden>Telegram</a><a data-soc="instagram" hidden>Instagram</a></nav>
@@ -38,10 +48,11 @@
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 <script src="js/app.js"></script><script src="js/hub.js"></script>
-<script defer src="js/catalog.js"></script>
+<script defer src="js/articles.js"></script>
 <script defer src="js/academy.js"></script><script defer src="js/cues.js"></script><script defer src="js/player.js"></script>
 <script defer src="js/stories.js"></script>
 <script defer src="js/pronounce.js"></script>
 <script defer src="js/library.js"></script>
+<script defer src="js/reading.js"></script>
 <script defer src="js/audio.js"></script>
 </body></html>

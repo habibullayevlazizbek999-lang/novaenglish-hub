@@ -1,4 +1,4 @@
-# NovaEnglish Hub v7
+# NovaEnglish Hub v8
 
 Ingliz tilini o‘zbekcha tushuntirishlar bilan mustaqil mashq qilish uchun statik veb-ilova. HTML, CSS va JavaScript ishlatilgan. Darslar, rasmlar, audiolar va videolar arxiv ichida. Loyiha uchun paket o‘rnatish yoki kompilyatsiya qilish talab qilinmaydi.
 
@@ -21,13 +21,19 @@ Hostingda `index.html` va barcha ichki papkalar tuzilishini saqlang. MP4 (H.264 
 | General English | A1, A2, B1, B2, C1 va C2 darajalarining har birida 20 tadan mavzu, jami 120 ta videodars |
 | Grammatika | 12 zamon shakli, modal fe’llar, shart gaplar va boshqa mavzularga videohavolalar |
 | Kids English | 8 ta videodars, 100 ta rasmli so‘z, talaffuz, so‘z topish va duel |
-| Lug‘at | 757 ta inglizcha–o‘zbekcha juftlik. Ikki tilda qidirish, daraja filtri, talaffuz, xatcho‘plar va test |
-| Kutubxona | Kids va har bir darajada bir multfilm hamda ikkita ovozli matn. Inglizcha va o‘zbekcha matn, lug‘at va uchta savol |
+| Lug‘at | Dars va maqolalardagi inglizcha–o‘zbekcha juftliklar. Ikki tilda qidirish, daraja filtri, talaffuz, xatcho‘plar va test |
+| Kutubxona | 20 ta ovozli maqola, 14 ta qisqa audio matn va 7 ta multfilm. Maqolalar uchun jami 130 ta savol |
 | Aqlli kartalar | 112 ta kartadan kuniga 10 ta yangi so‘z. Probel bilan javob ochiladi, 1, 2, 3 tugmalari bilan baholanadi |
 | Duel | Kids rejimida kompyuter yoki bir qurilmada ikki kishi uchun 15 soniyali savollar. Umumiy bo‘limda qo‘shimcha onlayn rejim bor |
 | IELTS | Academic va General Training. Listening 4 qism va 40 savol. Reading 3 qism va 40 savol. Writing 2 topshiriq. Speaking 3 qism. |
 | CEFR Multilevel | O‘zbekiston milliy imtihoniga tayyorlov. Listening 6 qism va 35 savol. Reading 5 qism va 35 savol. Writing 2 qismda 3 matn. Speaking 1.1, 1.2, 2 va 3. |
 | Profil | Kunlik faollik, darajalar kesimida natijalar, tugallangan materiallar va xatcho‘plar |
+
+## Kutubxona
+
+[Kids](library.html?level=Kids), A1–C2, [CEFR Multilevel](library.html?level=CEFR) va [IELTS](library.html?level=IELTS) filtrlari mavjud. Imtihon uchun yozilgan besh maqola o‘z darajasida ham chiqadi. Ular qo‘shimcha o‘qish mashqlari. Darajalar taxminiy, savollar original va rasmiy imtihon to‘plamidan olinmagan.
+
+Har bir maqola manbalarga tayangan holda o‘quvchilar uchun yozildi. Asl sahifalarga havolalar matn oxirida. O‘zbekcha mazmun bo‘limma-bo‘lim ochiladi. Tagi chizilgan so‘zdan tarjima va lug‘at xatcho‘piga o‘tiladi. Sarlavha yonidagi ovoz belgisi tegishli bo‘limdan tinglashni boshlaydi. Kokoro-82M sintezlagan inglizcha audio `listen/a-*.mp3` ichida, bo‘limlarning vaqti va maqolalar `js/articles.js` ichida. Test uchun kamida 70 foiz to‘g‘ri javob talab qilinadi. Natija, xatcho‘plar va o‘qish joyi shu brauzerda saqlanadi.
 
 ## Imtihonlarga tayyorlanish
 
