@@ -1,7 +1,7 @@
 /* NovaEnglish Hub · Kutubxona */
 (()=>{
  'use strict';
- const {$,esc,get,set,params,level,levels,icon,vocab,quiz,summary,activity,multiple,norm}=Course;
+ const {$,esc,get,set,params,levels,icon,vocab,quiz,summary,activity,multiple,norm}=Course;
  const articles=NH.articles,old=NH.stories,items=[...articles,...old];
  const item=items.find(d=>d.id===params.get('id'));
  const shelf=$('shelf'),types={articles:'Maqolalar',short:'Qisqa matnlar',films:'Multfilmlar'};
@@ -11,8 +11,8 @@
  const group=d=>d.track==='CEFR'?'CEFR':['Academic','General Training'].includes(d.track)?'IELTS':d.level;
  const tag=d=>group(d)==='IELTS'?'IELTS '+d.track:group(d)==='CEFR'?'CEFR Multilevel':d.level==='Kids'?'Kids':d.topic;
  const grade=d=>d.level==='Kids'?'Kids':d.level;
- const requested=params.get('level'),startLevel=get('nh_level',get('nh_placement',{}).level);
- let selected=all.includes(requested)?requested:item?group(item):base.includes(startLevel)?startLevel:'Barchasi';
+ const requested=params.get('level');
+ let selected=all.includes(requested)?requested:item?group(item):'Barchasi';
  let mode=item?category(item):Object.hasOwn(types,params.get('view'))?params.get('view'):'articles';
  if(isExam(selected))mode='articles';
  let savedOnly=params.get('saved')==='1',term=(params.get('q')||'').slice(0,90);
@@ -24,7 +24,7 @@
    if(mode!=='articles')q.set('view',mode);
    if(savedOnly)q.set('saved','1');
    if(term)q.set('q',term);
-   return 'library.html?'+q
+   return 'kutubxona.html?'+q
  };
  const covers={bee:0,silver:1,puddle:2,shade:3,paper:4,rail:5,orchard:6,moon:7,repair:8,aral:9,rover:10,samarkand:11,windows:12,maps:13,bottle:14,silk:15,archive:4,heat:3,radar:12,workshop:8};
  function artwork(d){

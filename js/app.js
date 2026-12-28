@@ -154,6 +154,6 @@
  addEventListener('scroll',scrollCheck,{passive:true});scrollCheck();
  fab.onclick=()=>{window.scrollTo({top:0});document.querySelector('.logo').focus({preventScroll:true})};
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-  addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{}));
  }
 })();

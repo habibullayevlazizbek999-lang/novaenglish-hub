@@ -1,6 +1,6 @@
 // NovaEnglish Hub • mahalliy kesh
 const prefix='nh-'+self.registration.scope+'-';
-const version=prefix+'v8-8240bf349b75';
+const version=prefix+'v8.1-868139fe9d8f';
 const core=[
  "404.html",
  "academy.css",
@@ -195,7 +195,6 @@ const core=[
  "js/index.js",
  "js/kids.js",
  "js/lesson.js",
- "js/library.js",
  "js/models.js",
  "js/pictures.js",
  "js/player.js",
@@ -205,9 +204,11 @@ const core=[
  "js/segments.js",
  "js/speaking.js",
  "js/stories.js",
+ "js/story-reader.js",
  "js/word-samples.js",
  "js/words.js",
  "kids.html",
+ "kutubxona.html",
  "lesson.html",
  "library.html",
  "manifest.webmanifest",
@@ -219,14 +220,89 @@ const core=[
  "style.css"
 ];
 const media='nova-movies-v6-'+self.registration.scope;
-async function loadCore(){
- const cache=await caches.open(version);
- for(let i=0;i<core.length;i+=16)await cache.addAll(core.slice(i,i+16).map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))
+const siteURL=path=>new URL(path,self.registration.scope);
+// These assets are byte-identical in v7, v8 and v8.1. Read them in place.
+// Bump the assets key and remove a path from reuse when changing that asset.
+const reuse=path=>path.startsWith('exam/') || (path.startsWith('assets/')&&path!=='assets/reading.webp') ||
+ ['js/asr.js','js/audio.js','js/models.js','js/word-samples.js'].includes(path);
+const legacy=['v8-8240bf349b75','v7-749d4c41ab8d'].map(v=>prefix+v);
+const shared=prefix+'assets-1';
+const shell=core.filter(p=>!reuse(p));
+const extras=core.filter(reuse);
+async function stores(){
+ const names=await caches.keys();
+ return Promise.all([shared,...legacy].filter(k=>names.includes(k)).map(k=>caches.open(k)))
 }
-self.addEventListener('install',event=>event.waitUntil(loadCore().then(()=>self.skipWaiting())));
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+async function missing(paths,bins){
+ const urls=new Set();
+ for(const bin of bins)for(const request of await bin.keys())urls.add(request.url);
+ return paths.filter(p=>!urls.has(siteURL(p).href))
+}
+async function populate(cache,paths){
+ async function load(path){
+  const url=siteURL(path);
+  if(!reuse(path))url.searchParams.set('build',version.slice(prefix.length));
+  const asset=await fetch(url.href,{cache:'reload'});
+  if(!asset.ok||asset.status===206)throw Error('Offline asset missing: '+path);
+  await cache.put(siteURL(path).href,asset)
+ }
+ for(let i=0;i<paths.length;i+=8){
+  const batch=await Promise.allSettled(paths.slice(i,i+8).map(load));
+  const failed=batch.find(r=>r.status==='rejected');
+  if(failed)throw failed.reason
+ }
+}
+async function loadCore(){
+ const current=await caches.open(version);
+ await populate(current,shell);
+ const needed=await missing(extras,await stores());
+ if(needed.length)await populate(await caches.open(shared),needed)
+}
+async function ready(){
+ return !(await missing(shell,[await caches.open(version)])).length &&
+        !(await missing(extras,await stores())).length
+}
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ // An unavailable Cache API or exhausted quota must not freeze the online site.
+ try{await loadCore()}catch(e){
+  if(!['QuotaExceededError','SecurityError','InvalidStateError'].includes(e.name))throw e
+ }
+ await self.skipWaiting()
+})()));
+async function activate(){
+ await self.clients.claim();
+ // Move only an obsolete library listing. Never interrupt a quiz, article or movie.
+ for(const tab of await self.clients.matchAll({type:'window'})){
+  const url=new URL(tab.url);
+  if(url.origin!==siteURL('').origin||url.pathname!==siteURL('library.html').pathname||url.searchParams.has('id'))continue;
+  const target=siteURL('kutubxona.html');
+  target.search=url.search;
+  target.hash=url.hash;
+  // The navigation fetch can only finish once activation completes.
+  tab.navigate(target.href).catch(()=>{})
+ }
+ try{
+  const names=await caches.keys();
+  for(const name of names){
+   if(!name.startsWith(prefix)||name===version||name===shared)continue;
+   if(!legacy.includes(name)){await caches.delete(name);continue}
+   const old=await caches.open(name);
+   for(const req of await old.keys()){
+    const path=req.url.slice(self.registration.scope.length);
+    if(!reuse(path))await old.delete(req)
+   }
+  }
+  // Reuse the space freed by obsolete app pages, including after a quota error.
+  const current=await caches.open(version);
+  await populate(current,await missing(shell,[current]))
+ }catch{/* Fall back to the network if there is no room for offline files. */}
+}
+self.addEventListener('activate',event=>event.waitUntil(activate()));
 self.addEventListener('message',event=>{
- if(event.data==='refresh'&&event.ports[0])event.waitUntil(loadCore().then(()=>event.ports[0].postMessage(true)).catch(()=>event.ports[0].postMessage(false)))
+ const port=event.ports[0];
+ if(!port||!['refresh','status'].includes(event.data))return;
+ const operation=event.data==='refresh'?loadCore().then(()=>true):ready();
+ event.waitUntil(operation.then(ok=>port.postMessage(ok)).catch(()=>port.postMessage(false)))
 });
 async function film(request){
  let saved=await (await caches.open(media)).match(request.url);
@@ -250,6 +326,14 @@ async function sliceMedia(request,saved,mime){
  if(a>b||a>=n)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+n}});
  return new Response(data.slice(a,b+1),{status:206,headers:{'Content-Type':mime,'Accept-Ranges':'bytes','Content-Range':'bytes '+a+'-'+b+'/'+n,'Content-Length':String(b-a+1)}})
 }
+async function fromCache(file){
+ const key=siteURL(file).href;
+ const bins=reuse(file)?await stores():[await caches.open(version)];
+ for(const cache of bins){
+  const response=await cache.match(key,{ignoreVary:true});
+  if(response)return response
+ }
+}
 self.addEventListener('fetch',event=>{
  const req=event.request,scope=self.registration.scope;
  if(req.method!=='GET'||!req.url.startsWith(scope))return;
@@ -258,9 +342,8 @@ self.addEventListener('fetch',event=>{
  const file=core.includes(path)?path:core.includes(path+'.html')?path+'.html':null;
  if(!file)return;
  event.respondWith((async()=>{
-  const cache=await caches.open(version);
-  const cached=await cache.match(new URL(file,scope).href,{ignoreVary:true});
+  const cached=await fromCache(file).catch(()=>null);
   if(cached&&file.endsWith('.mp3'))return sliceMedia(req,cached,'audio/mpeg');
-  return cached||fetch(req)
+  return cached||fetch(req,{cache:'no-cache'})
  })())
 });

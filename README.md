@@ -1,4 +1,4 @@
-# NovaEnglish Hub v8
+# NovaEnglish Hub v8.1
 
 Ingliz tilini o‘zbekcha tushuntirishlar bilan mustaqil mashq qilish uchun statik veb-ilova. HTML, CSS va JavaScript ishlatilgan. Darslar, rasmlar, audiolar va videolar arxiv ichida. Loyiha uchun paket o‘rnatish yoki kompilyatsiya qilish talab qilinmaydi.
 
@@ -31,7 +31,9 @@ Hostingda `index.html` va barcha ichki papkalar tuzilishini saqlang. MP4 (H.264 
 
 ## Kutubxona
 
-[Kids](library.html?level=Kids), A1–C2, [CEFR Multilevel](library.html?level=CEFR) va [IELTS](library.html?level=IELTS) filtrlari mavjud. Imtihon uchun yozilgan besh maqola o‘z darajasida ham chiqadi. Ular qo‘shimcha o‘qish mashqlari. Darajalar taxminiy, savollar original va rasmiy imtihon to‘plamidan olinmagan.
+[Maqolalar](kutubxona.html) dastlab barcha darajalarni ko‘rsatadi. Avvalgi `library.html` havolalari daraja, maqola, qidiruv va bo‘limni saqlab, yangi sahifaga o‘tadi. Brauzerda eski sahifa qolsa, internetga ulanib [yangi manzilni](kutubxona.html?level=Barchasi) oching. Brauzer ma’lumotlarini o‘chirmang.
+
+[Kids](kutubxona.html?level=Kids), A1–C2, [CEFR Multilevel](kutubxona.html?level=CEFR) va [IELTS](kutubxona.html?level=IELTS) filtrlari mavjud. Imtihon uchun yozilgan besh maqola o‘z darajasida ham chiqadi. Ular qo‘shimcha o‘qish mashqlari. Darajalar taxminiy, savollar original va rasmiy imtihon to‘plamidan olinmagan.
 
 Har bir maqola manbalarga tayangan holda o‘quvchilar uchun yozildi. Asl sahifalarga havolalar matn oxirida. O‘zbekcha mazmun bo‘limma-bo‘lim ochiladi. Tagi chizilgan so‘zdan tarjima va lug‘at xatcho‘piga o‘tiladi. Sarlavha yonidagi ovoz belgisi tegishli bo‘limdan tinglashni boshlaydi. Kokoro-82M sintezlagan inglizcha audio `listen/a-*.mp3` ichida, bo‘limlarning vaqti va maqolalar `js/articles.js` ichida. Test uchun kamida 70 foiz to‘g‘ri javob talab qilinadi. Natija, xatcho‘plar va o‘qish joyi shu brauzerda saqlanadi.
 

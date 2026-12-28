@@ -15,7 +15,7 @@ function paint(){
   $("p6").textContent=lget("nh_best",0);
   var LS=lget("nh_lessons",{}),ln=Object.keys(LS).filter(function(k){return +k<=120&&LS[k].done});$("p7").textContent=ln.length;$("p8").textContent=lget("nh_friends",[]).length;$("p9").textContent=ln.length?Math.round(ln.reduce(function(a,k){return a+LS[k].best},0)/ln.length)+"%":"–";
   var scores=lget('nh_media',{}), kids=Object.keys(LS).filter(k=>+k>120&&LS[k].done).length, watched=Object.values(scores).filter(v=>v.done).length;
-  $('summary').innerHTML='<h2>O‘quv yo‘lim</h2><div class="levelbar">'+['A1','A2','B1','B2','C1','C2'].map((l,i)=>'<a href="general.html?level='+l+'">'+l+' · '+ln.filter(n=>Math.floor((+n-1)/20)===i).length+'/20</a>').join('')+'<a href="kids.html">Kids · '+kids+'/8</a><a href="library.html">Kutubxona · '+watched+'/41</a><a href="dictionary.html?saved=1">Saqlangan so‘zlar · '+lget("nh_faves",[]).length+'</a></div>';
+  $('summary').innerHTML='<h2>O‘quv yo‘lim</h2><div class="levelbar">'+['A1','A2','B1','B2','C1','C2'].map((l,i)=>'<a href="general.html?level='+l+'">'+l+' · '+ln.filter(n=>Math.floor((+n-1)/20)===i).length+'/20</a>').join('')+'<a href="kids.html">Kids · '+kids+'/8</a><a href="kutubxona.html">Kutubxona · '+watched+'/41</a><a href="dictionary.html?saved=1">Saqlangan so‘zlar · '+lget("nh_faves",[]).length+'</a></div>';
   var DN=["Ya","Du","Se","Ch","Pa","Ju","Sh"],days=st.days||{},mx=1,arr=[];
   for(var i=6;i>=0;i--){var n=days[T-i]||0;arr.push({d:T-i,n:n});if(n>mx)mx=n}
   $("week").innerHTML=arr.map(function(x){return '<div class="wd"><span>'+x.n+'</span><i class="'+(x.n?"":"z")+'" style="height:'+(x.n?Math.max(8,Math.round(x.n/mx*70)):4)+'px"></i><span>'+DN[new Date(x.d*DAY).getUTCDay()]+'</span></div>'}).join("");

@@ -24,16 +24,34 @@
  NH.ico=k=>`<svg aria-hidden="true" class="glyph" viewBox="0 0 24 24" fill="${['bolt','fire','heart'].includes(k)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[k]}"/></svg>`;
  const icon=NH.ico, pages={index:'Bosh sahifa',general:'Darslar',dictionary:'Lug‘at',cards:'Mashqlar',speaking:'Talaffuz',ielts:'IELTS',cefr:'CEFR Multilevel',duel:'Duel',kids:'Kids',library:'Kutubxona',grammar:'Grammatika',profile:'Profil'};
  const name=document.body.classList[0],active=name==='lesson'?'general':name;
- const link=(k,txt=pages[k])=>`<a href="${k}.html" ${active===k?'aria-current="page"':''}>${icon(k)}<span>${txt}</span></a>`;
+ const link=(k,txt=pages[k])=>`<a href="${k==='library'?'kutubxona':k}.html" ${active===k?'aria-current="page"':''}>${icon(k)}<span>${txt}</span></a>`;
  $('menu').innerHTML=`<a class="sidebrand" href="index.html"><img src="assets/brand.svg" alt=""><span>NovaEnglish <b>Hub</b></span></a><div class="dest">${Object.keys(pages).map(k=>link(k)).join('')}</div>`;
  $('page').textContent=pages[active]||'NovaEnglish Hub';
  document.querySelector('.tabbar').innerHTML=['index','general','dictionary','duel','profile'].map(k=>link(k,k==='index'?'Asosiy':pages[k])).join('');
  const local=location.protocol==='file:',sw=navigator.serviceWorker;
  NH.cacheName='nova-movies-v6-'+new URL('.',location.href).href;
+ let coreReady=false;
+ function askWorker(worker,action,timeout=6000){
+  return new Promise(resolve=>{
+   const channel=new MessageChannel();
+   function done(ok){clearTimeout(timer);channel.port1.close();resolve(ok)}
+   const timer=setTimeout(()=>done(false),timeout);
+   channel.port1.onmessage=e=>done(e.data===true);
+   try{worker.postMessage(action,[channel.port2])}catch(e){done(false)}
+  })
+ }
+ async function checkOffline(){
+  const worker=sw?.controller;
+  coreReady=false;
+  sync();
+  if(!worker||local)return;
+  const available=await askWorker(worker,'status');
+  if(sw.controller===worker){coreReady=available;sync()}
+ }
  function sync(){
-  const msg=local?'Oflayn ZIP':sw?.controller?(navigator.onLine?'Oflayn tayyor':'Oflayn'):navigator.onLine?'Onlayn':'Tarmoq yo‘q';
+  const msg=local?'Oflayn ZIP':coreReady?(navigator.onLine?'Oflayn tayyor':'Oflayn'):navigator.onLine?'Onlayn':'Tarmoq yo‘q';
   const a=document.querySelector('.sync');a.innerHTML=icon('cloud')+'<span>'+msg+'</span>';a.title=msg;a.setAttribute('aria-label',msg);
-  if($('cacheInfo'))$('cacheInfo').textContent=local?'Fayllar shu qurilmada. Videolar ZIP bilan birga keladi.':(sw?.controller?'Asosiy sahifalar saqlangan. ':'Asosiy sahifalar uchun internet kerak. ')+'Videoni o‘z sahifasidan saqlashingiz mumkin. Natijalar shu brauzerda saqlanadi.';
+  if($('cacheInfo'))$('cacheInfo').textContent=local?'Fayllar shu qurilmada. Videolar ZIP bilan birga keladi.':(coreReady?'Asosiy sahifalar saqlangan. ':'Asosiy sahifalar uchun internet kerak. ')+'Videoni o‘z sahifasidan saqlashingiz mumkin. Natijalar shu brauzerda saqlanadi.';
  }
  const read=()=>{const t=today(),s=get('nh_stats',{}),g=get('nh_game',{xp:0,hp:3});return {t,s,g,streak:s.last>=t-1?s.streak||0:0,day:g.day===t?g.daily||0:0}};
  NH.paint=()=>{
@@ -67,7 +85,19 @@
  $('power').onclick=()=>NH.modal('Streak, HP va XP',`<p>Har kuni mashq qiling. Kunning birinchi mashqi uchun 5 XP va 1 HP bonus olasiz. Bir kun o‘tkazib yuborsangiz, ketma-ketlik yangidan boshlanadi.</p><p>XP — jamlangan tajriba ballari. Kunlik maqsad 30 XP. Kartani yodlasangiz yoki testni muvaffaqiyatli topshirsangiz, HP ortadi. Duelda yutqazsangiz yoki dars testidan o‘tolmasangiz, 1 HP kamayadi.</p><p>Ko‘pi bilan 10 HP to‘plash mumkin. HP tugasa ham darslar ochiq qoladi.</p>`,[{label:'Yopish',cls:'sec'},{label:'Natijalarim',href:'profile.html'}]);
  if($('resync')){
   const btn=$('resync'),box=$('savedFilms');btn.hidden=local||!sw;
-  btn.onclick=async()=>{btn.disabled=true;try{const reg=await sw.getRegistration();if(!reg?.active)throw Error();await reg.update();const ch=new MessageChannel();ch.port1.onmessage=e=>{NH.toast(e.data?'Kesh yangilandi':'Internetga ulaning va qaytadan urining');btn.disabled=false};reg.active.postMessage('refresh',[ch.port2])}catch{btn.disabled=false;NH.toast('Keshni yangilab bo‘lmadi. Sahifani qayta oching.')}};
+  btn.onclick=async()=>{
+   btn.disabled=true;
+   try{
+    const reg=await sw.getRegistration();
+    if(!reg?.active)throw Error();
+    await reg.update();
+    if(reg.installing||reg.waiting){NH.toast('Yangi versiya yuklanmoqda.');return}
+    const ok=await askWorker(reg.active,'refresh',90000);
+    NH.toast(ok?'Kesh yangilandi':'Internet aloqasini va qurilmadagi bo‘sh joyni tekshiring.');
+    await checkOffline()
+   }catch{NH.toast('Keshni yangilab bo‘lmadi. Sahifani qayta oching.')}
+   finally{btn.disabled=false}
+  };
   async function saved(){
    if(local||!window.caches)return;
    const previous='nova-movies-v5-'+new URL('.',location.href).href;box.innerHTML='';
@@ -76,13 +106,13 @@
    const cache=await caches.open(name),items=await cache.keys();
    for(const req of items){
     const key=req.url.match(/\/videos\/(s?\d+)\.mp4$/)?.[1];if(!key)continue;
-    const el=document.createElement('div');el.className='between';el.innerHTML=`<a class="inline" href="${key.startsWith('s')?'library.html?id='+key:'lesson.html?n='+key}">${key.startsWith('s')?'Multfilm '+key.slice(1):'Dars '+key}${name===previous?' · Eski ovoz':''}</a><button class="btn sm sec">Keshdan olib tashlash</button>`;
+    const el=document.createElement('div');el.className='between';el.innerHTML=`<a class="inline" href="${key.startsWith('s')?'kutubxona.html?id='+key:'lesson.html?n='+key}">${key.startsWith('s')?'Multfilm '+key.slice(1):'Dars '+key}${name===previous?' · Eski ovoz':''}</a><button class="btn sm sec">Keshdan olib tashlash</button>`;
     el.querySelector('button').onclick=async()=>{await cache.delete(req);saved()};box.append(el)
    }
    }
   }saved().catch(()=>{})
  }
- addEventListener('online',sync);addEventListener('offline',sync);sw?.addEventListener('controllerchange',sync);
+ addEventListener('online',sync);addEventListener('offline',sync);sw?.addEventListener('controllerchange',checkOffline);checkOffline();
  for(const event of ['pageshow','storage','focus'])addEventListener(event,()=>{NH.paint();if(event!=='focus')NH.home?.()});
  NH.paint()
 })();

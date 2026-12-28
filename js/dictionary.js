@@ -5,7 +5,7 @@
    const k=favKey(w,uz);
    if(!items.has(k))items.set(k,{k,w,uz,tags:new Set(),links:new Map()});
    const item=items.get(k);item.tags.add(d.level);
-   if(!item.links.has(d.level))item.links.set(d.level,typeof d.id==='number'?'lesson.html?n='+d.id:'library.html?id='+d.id)
+   if(!item.links.has(d.level))item.links.set(d.level,typeof d.id==='number'?'lesson.html?n='+d.id:'kutubxona.html?id='+d.id)
  }
  const all=[...items.values()].sort((a,b)=>a.w.localeCompare(b.w,'en'));
  const tabs=['Barchasi',...levels,'Kids'],limit=18,area=$('practice');
