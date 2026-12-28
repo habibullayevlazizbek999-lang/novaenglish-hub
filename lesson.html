@@ -12,16 +12,21 @@
 <meta name="theme-color" content="#101b20" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="NovaEnglish"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/brand.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest?v=9">
+<link rel="icon" type="image/svg+xml" href="assets/brand.svg?v=9">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=9">
+<script src="js/install.js"></script>
 <script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");var q=location.search;if(q.indexOf("app=0")>-1)sessionStorage.removeItem("nh_app");if(q.indexOf("app=1")>-1)sessionStorage.setItem("nh_app","1");if(sessionStorage.getItem("nh_app")==="1"||matchMedia("(display-mode: standalone)").matches||navigator.standalone)document.documentElement.classList.add("app")}catch(e){}</script>
 <link rel="preload" as="font" href="assets/Inter.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="academy.css">
-<link rel="stylesheet" href="nova.css"></head>
+<link rel="stylesheet" href="nova.css">
+<link rel="stylesheet" href="install.css">
+</head>
 <body class="lesson">
 <a class="skip" href="#main">Asosiy mazmunga o‘tish</a>
 <header id="nav"><nav id="menu" aria-label="Asosiy menyu"></nav><div class="top">
-<a class="logo" href="index.html" aria-label="NovaEnglish Hub"><img src="assets/brand.svg" alt=""></a>
+<a class="logo" href="index.html" aria-label="NovaEnglish Hub"><img src="assets/brand.svg?v=9" alt=""></a>
 <b id="page"></b><a class="sync" href="profile.html#offline" aria-label="Oflayn holati"></a>
 <div class="tools"><button id="power" type="button" aria-label="Kunlik streak, HP va XP"></button><button id="theme" type="button" class="round" aria-label="Tun rejimi"><svg class="i i-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9.3 9.3 0 0 1 11 3 9.1 9.1 0 1 0 21 13Z"/></svg><svg class="i i-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
    <button id="burger" type="button" class="round" aria-label="Menyu" aria-controls="menu" aria-expanded="false"><svg class="i i-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>

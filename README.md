@@ -1,4 +1,4 @@
-# NovaEnglish Hub v8.1
+# NovaEnglish Hub v9
 
 Ingliz tilini o‘zbekcha tushuntirishlar bilan mustaqil mashq qilish uchun statik veb-ilova. HTML, CSS va JavaScript ishlatilgan. Darslar, rasmlar, audiolar va videolar arxiv ichida. Loyiha uchun paket o‘rnatish yoki kompilyatsiya qilish talab qilinmaydi.
 
@@ -28,6 +28,12 @@ Hostingda `index.html` va barcha ichki papkalar tuzilishini saqlang. MP4 (H.264 
 | IELTS | Academic va General Training. Listening 4 qism va 40 savol. Reading 3 qism va 40 savol. Writing 2 topshiriq. Speaking 3 qism. |
 | CEFR Multilevel | O‘zbekiston milliy imtihoniga tayyorlov. Listening 6 qism va 35 savol. Reading 5 qism va 35 savol. Writing 2 qismda 3 matn. Speaking 1.1, 1.2, 2 va 3. |
 | Profil | Kunlik faollik, darajalar kesimida natijalar, tugallangan materiallar va xatcho‘plar |
+
+## Telefonga o‘rnatish
+
+[Ilovani o‘rnatish](install.html) sahifasini HTTPS orqali oching. Android’da Chrome o‘rnatish oynasini taklif qilsa, tugmani bosing. Boshqa holatda sahifadagi ko‘rsatmalarga amal qiling. iPhone va iPad uchun Safari’da “Ulashish” → “Bosh ekranga qo‘shish”ni tanlang. O‘rnatishni foydalanuvchi tasdiqlaydi. Bosh ekrandan ochilganda sayt mustaqil ilova rejimida ishlaydi.
+
+Kompyuterda ommaviy GitHub Pages manzili uchun QR-kod ko‘rsatiladi. Domenni almashtirsangiz, `install-qr.svg` va `js/install.js` dagi QR-kod manzilini birga yangilang. Natijalar foydalanuvchining brauzerida saqlanadi. Ayrim qurilmalarda ilova va brauzer alohida xotiradan foydalanishi mumkin. Audio va videolarni ijro etish uchun internet talab qilinishi mumkin.
 
 ## Kutubxona
 

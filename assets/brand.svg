@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#4f46e5"/><path fill="white" d="M8 10q11 1 16 5 5-4 16-5l-2 10c4 16-11 19-14 20-3-1-18-4-14-20Z"/><circle cx="17" cy="23" r="6.4" fill="#4f46e5"/><circle cx="31" cy="23" r="6.4" fill="#4f46e5"/><circle cx="18" cy="22" r="2.1" fill="white"/><circle cx="30" cy="22" r="2.1" fill="white"/><path d="m20 29 4 6 4-6Z" fill="#f3a514"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" role="img" aria-label="NovaEnglish Hub">
+ <defs>
+  <linearGradient id="sky" x2=".88" y2=".95">
+   <stop stop-color="#7933ff"/>
+   <stop offset=".52" stop-color="#4518dd"/>
+   <stop offset="1" stop-color="#1606ac"/>
+  </linearGradient>
+ </defs>
+ <rect width="1254" height="1254" rx="292" fill="url(#sky)"/>
+ <g transform="translate(627 627) scale(1.025) translate(-624 -622)">
+  <path fill="#fff" d="M624 372C552 298 357 259 289 253Q271 251 275 271Q289 348 324 436C247 576 311 714 432 757C510 784 571 803 624 871C677 803 738 784 816 757C937 714 1001 576 924 436Q959 348 973 271Q977 251 959 253C891 259 696 298 624 372Z"/>
+  <g fill="#210a88"><circle cx="477" cy="537" r="102"/><circle cx="771" cy="537" r="102"/></g>
+  <g fill="#fff"><circle cx="515" cy="495" r="27"/><circle cx="809" cy="495" r="27"/>
+   <path d="M289 783C412 775 606 862 609 945V1056Q609 1073 596 1061C532 1004 412 978 330 986Q305 989 298 965L259 813Q251 784 289 783ZM959 783C836 775 642 862 639 945V1056Q639 1073 652 1061C716 1004 836 978 918 986Q943 989 950 965L989 813Q997 784 959 783Z"/>
+  </g>
+  <path fill="#ffb600" d="M601 626H647Q687 626 669 661Q640 718 624 718Q608 718 579 661Q561 626 601 626ZM1020 168Q1026 148 1032 168Q1043 207 1080 217Q1101 223 1080 229Q1043 239 1032 278Q1026 298 1020 278Q1009 239 972 229Q951 223 972 217Q1009 207 1020 168Z"/>
+ </g>
+</svg>

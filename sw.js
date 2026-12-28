@@ -1,6 +1,6 @@
 // NovaEnglish Hub • mahalliy kesh
 const prefix='nh-'+self.registration.scope+'-';
-const version=prefix+'v8.1-868139fe9d8f';
+const version=prefix+'v9-7e12c4be30be';
 const core=[
  "404.html",
  "academy.css",
@@ -173,6 +173,9 @@ const core=[
  "icon-maskable-512.png",
  "ielts.html",
  "index.html",
+ "install-qr.svg",
+ "install.css",
+ "install.html",
  "js/academy.js",
  "js/acoustic.js",
  "js/app.js",
@@ -193,6 +196,7 @@ const core=[
  "js/grammar.js",
  "js/hub.js",
  "js/index.js",
+ "js/install.js",
  "js/kids.js",
  "js/lesson.js",
  "js/models.js",
@@ -223,7 +227,7 @@ const media='nova-movies-v6-'+self.registration.scope;
 const siteURL=path=>new URL(path,self.registration.scope);
 // These assets are byte-identical in v7, v8 and v8.1. Read them in place.
 // Bump the assets key and remove a path from reuse when changing that asset.
-const reuse=path=>path.startsWith('exam/') || (path.startsWith('assets/')&&path!=='assets/reading.webp') ||
+const reuse=path=>path.startsWith('exam/') || (path.startsWith('assets/')&&!['assets/reading.webp','assets/brand.svg'].includes(path)) ||
  ['js/asr.js','js/audio.js','js/models.js','js/word-samples.js'].includes(path);
 const legacy=['v8-8240bf349b75','v7-749d4c41ab8d'].map(v=>prefix+v);
 const shared=prefix+'assets-1';

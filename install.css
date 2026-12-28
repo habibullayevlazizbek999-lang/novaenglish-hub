@@ -1,0 +1,82 @@
+/* NovaEnglish Hub · O‘rnatish */
+#menu .nh-menu,.nh-offer,.nh-intro,.nh-qr,.nh-close,.nh-copy,.nh-copybox,.nh-forward{display:flex;align-items:center}
+#menu .nh-menu{margin-top:auto;background:var(--bg2);color:var(--em);font-size:.9rem;font-weight:680;gap:10px;border-radius:12px;min-height:46px;padding:10px 14px;justify-content:center;flex:none}
+#menu .nh-menu:hover,.nh-close:hover{background:var(--line)}
+.nh-offer{background:var(--card);border:1px solid var(--line);border-radius:16px;gap:12px;padding:14px;box-shadow:0 2px 6px var(--shadow)}
+.nh-offer>div{flex:1;min-width:0}
+.nh-offer .nh-emblem{width:46px;height:46px}
+.nh-offer strong{font-size:1rem;letter-spacing:-.035em}
+.nh-offer strong span,.nh-intro span{color:var(--em)}
+.nh-offer p{color:var(--muted);font-size:.84rem}
+.nh-profile{margin-bottom:16px}
+.nh-banner{display:none}
+.nh-close{width:40px;height:40px;justify-content:center;flex:none;color:var(--muted);border-radius:50%}
+.nh-dialog{width:min(710px,94vw);max-height:90vh;max-height:90dvh;overflow-y:auto}
+.nh-dialog>.nh-close{position:absolute;top:14px;right:14px}
+.nh-dialog .nh-intro{padding-right:27px}
+body.install-page{padding:0;background:radial-gradient(ellipse at top,color-mix(in srgb,var(--em) 12%,var(--bg)),var(--bg) 65%)}
+.install-page main{display:grid;align-items:center;min-height:100vh;min-height:100dvh;width:100%;padding:max(22px,env(safe-area-inset-top)) 4vw max(22px,env(safe-area-inset-bottom))}
+.install-page .nh-guide{margin:auto;width:min(100%,730px);border:1px solid var(--line);border-radius:28px;box-shadow:0 20px 64px #211a6712}
+.nh-guide{min-width:0;color:var(--text);background:var(--card);padding:34px}
+.nh-intro{gap:18px;padding-bottom:23px;border-bottom:1px solid var(--line)}
+.nh-emblem{flex:none;display:block;filter:drop-shadow(0 4px 5px #3720be20)}
+.nh-intro h1{font-size:clamp(1.27rem,4vw,1.88rem);line-height:1.14;letter-spacing:-.055em}
+.nh-intro p,.nh-qr p,.nh-copybox{font-size:.91rem;font-weight:480;color:var(--muted)}
+.nh-intro p{margin-top:5px}
+.nh-panel{padding:24px 0;display:grid;align-items:center;gap:26px;grid-template-columns:minmax(0,1fr)}
+.nh-steps h2{font-size:1.23rem;margin:0 0 13px;letter-spacing:-.04em}
+.nh-native{width:100%;margin-bottom:20px;padding:11px 14px}
+.nh-switch{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:var(--bg);border-radius:13px;gap:4px}
+.nh-switch button{font-size:.9rem;font-weight:630;height:40px;color:var(--muted);border-radius:10px}
+.nh-switch [aria-pressed=true]{background:var(--card);box-shadow:0 1px 6px #1316381c;color:var(--em)}
+.nh-steps ol{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:15px}
+.nh-steps li{position:relative;padding-left:37px;min-height:26px;font-size:.95rem;line-height:1.55}
+.nh-steps li>span{position:absolute;top:0;left:0;background:var(--bg2);color:var(--em);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:.85rem;font-weight:720}
+.nh-steps li svg{display:inline-block;color:var(--em);vertical-align:-.21em}
+.nh-tip,.nh-success{margin-top:18px;font-size:.91rem;padding:12px 14px;background:var(--bg2);border-radius:12px;color:var(--text)}
+.nh-qr{display:none}
+.nh-copybox{gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.nh-copy,.nh-forward{min-height:44px;gap:8px;color:var(--em);font-weight:640;justify-content:center}
+.nh-result{font-size:.86rem;color:var(--green);max-width:100%;flex:1 1 90px}
+.nh-copybox:has(input) .nh-result{flex-basis:100%}
+.nh-forward{background:var(--bg2);border-radius:12px;width:100%;margin-top:15px;padding:12px;font-size:.95rem}
+.nh-forward:hover{box-shadow:inset 0 0 0 1px var(--em)}
+@media(min-width:720px){
+ .nh-with-qr{grid-template-columns:minmax(0,1fr) 224px}
+ .nh-qr{display:flex;flex-direction:column;text-align:center;gap:5px;background:var(--bg);border:1px solid var(--line);padding:18px 12px;border-radius:18px}
+ .nh-qr img{border-radius:10px;margin-bottom:9px;background:white}
+ .nh-qr strong{letter-spacing:-.035em}
+ .nh-qr p{font-size:.84rem}
+}
+@media(max-width:940px){
+ #nav.open #menu .nh-menu{margin-top:8px}
+ .nh-banner{display:flex;margin-top:16px;background:linear-gradient(108deg,var(--card),color-mix(in srgb,var(--card) 60%,var(--bg2)))}
+}
+@media(max-width:550px){
+ .nh-offer{padding:10px;gap:9px}
+ .nh-banner{padding-right:4px}
+ .nh-offer .nh-emblem{width:39px;height:39px}
+ .nh-offer strong{font-size:.9rem}
+ .nh-offer p{font-size:.76rem}
+ .nh-offer .btn.sm{min-height:42px;padding:9px 12px;font-size:.84rem}
+ .nh-offer .nh-close{width:33px}
+ .nh-guide{padding:22px 18px}
+ .nh-intro{gap:12px;padding-bottom:19px}
+ .nh-intro .nh-emblem{width:57px;height:57px}
+ .nh-intro p{font-size:.81rem}
+ .nh-dialog>.nh-close{right:6px;top:7px}
+ .nh-dialog .nh-intro .nh-emblem{width:43px;height:43px}
+ .nh-steps h2{font-size:1.12rem}
+ .nh-panel{padding:20px 0}
+ .nh-steps li{font-size:.92rem}
+ .nh-intro h1{font-size:1.38rem}
+ .nh-dialog .nh-intro h1{font-size:1.15rem}
+ .install-page .nh-guide{border-radius:21px}
+}
+@media(max-width:366px){
+ .nh-banner .nh-emblem{display:none}
+ .nh-intro .nh-emblem{width:45px;height:45px}
+ .nh-intro h1{font-size:1.19rem}
+ .nh-offer .btn.sm{font-size:.8rem;padding-inline:9px}
+}
+@media(display-mode:standalone){.nh-offer,#menu .nh-menu{display:none}}

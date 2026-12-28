@@ -25,7 +25,7 @@
  const icon=NH.ico, pages={index:'Bosh sahifa',general:'Darslar',dictionary:'Lug‘at',cards:'Mashqlar',speaking:'Talaffuz',ielts:'IELTS',cefr:'CEFR Multilevel',duel:'Duel',kids:'Kids',library:'Kutubxona',grammar:'Grammatika',profile:'Profil'};
  const name=document.body.classList[0],active=name==='lesson'?'general':name;
  const link=(k,txt=pages[k])=>`<a href="${k==='library'?'kutubxona':k}.html" ${active===k?'aria-current="page"':''}>${icon(k)}<span>${txt}</span></a>`;
- $('menu').innerHTML=`<a class="sidebrand" href="index.html"><img src="assets/brand.svg" alt=""><span>NovaEnglish <b>Hub</b></span></a><div class="dest">${Object.keys(pages).map(k=>link(k)).join('')}</div>`;
+ $('menu').innerHTML=`<a class="sidebrand" href="index.html"><img src="assets/brand.svg?v=9" alt=""><span>NovaEnglish <b>Hub</b></span></a><div class="dest">${Object.keys(pages).map(k=>link(k)).join('')}</div>`;
  $('page').textContent=pages[active]||'NovaEnglish Hub';
  document.querySelector('.tabbar').innerHTML=['index','general','dictionary','duel','profile'].map(k=>link(k,k==='index'?'Asosiy':pages[k])).join('');
  const local=location.protocol==='file:',sw=navigator.serviceWorker;
